@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   agent-service:
     build: .
@@ -8,11 +6,55 @@ services:
       - "8080:8080"
     depends_on:
       - mock-llm
+      - otel-collector
     environment:
       - LLM_SERVER_URL=http://mock-llm:8081
+      - SERVICE_NAME=agent-service
+      - SERVICE_VERSION=0.1.0
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_EXPORTER_OTLP_INSECURE=true
 
   mock-llm:
     build: .
     command: uvicorn src.mock_llm_server:app --host 0.0.0.0 --port 8081
     ports:
       - "8081:8081"
+    depends_on:
+      - otel-collector
+    environment:
+      - SERVICE_NAME=mock-llm
+      - SERVICE_VERSION=0.1.0
+      - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4317
+      - OTEL_EXPORTER_OTLP_INSECURE=true
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.111.0
+    command: ["--config=/etc/otel-collector-config.yaml"]
+    volumes:
+      - ./otel-collector-config.yaml:/etc/otel-collector-config.yaml:ro
+    ports:
+      - "4317:4317"
+      - "4318:4318"
+    depends_on:
+      - jaeger
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.57
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    ports:
+      - "16686:16686"
+    # OTLP stays on the internal network; only the Collector talks to it.
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+    depends_on:
+      - agent-service
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-lifecycle"
