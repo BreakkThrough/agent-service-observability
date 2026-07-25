@@ -12,7 +12,7 @@ from src.observability.attributes import (
     PipelineStage,
     SpanAttr,
 )
-from src.observability.context import RequestContext
+from src.observability.context import RequestContext, RequestContextSnapshot
 from src.observability.init import init_observability, shutdown_observability
 from src.observability.metrics import MetricsRegistry, get_metrics
 from src.observability.tracing import get_tracer
@@ -24,6 +24,7 @@ __all__ = [
     "MetricsRegistry",
     "PipelineStage",
     "RequestContext",
+    "RequestContextSnapshot",
     "SpanAttr",
     "get_metrics",
     "get_tracer",

@@ -1,0 +1,322 @@
+[
+  {
+    "operation": "POST /tasks",
+    "start_ms": 0.0,
+    "dur_ms": 6504.36,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /tasks http receive",
+    "start_ms": 0.12,
+    "dur_ms": 42.69,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "queue_wait",
+    "start_ms": 43.37,
+    "dur_ms": 4700.86,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "run_task",
+    "start_ms": 4744.27,
+    "dur_ms": 1759.62,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "stage.plan",
+    "start_ms": 4744.3,
+    "dur_ms": 469.32,
+    "status": "OK",
+    "in_tok": 22,
+    "retry_est": null
+  },
+  {
+    "operation": "llm_call",
+    "start_ms": 4744.44,
+    "dur_ms": 468.94,
+    "status": "OK",
+    "in_tok": 22,
+    "retry_est": null
+  },
+  {
+    "operation": "POST",
+    "start_ms": 4744.62,
+    "dur_ms": 468.15,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference",
+    "start_ms": 4745.95,
+    "dur_ms": 466.36,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference http receive",
+    "start_ms": 4746.03,
+    "dur_ms": 0.01,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "mock_llm.inference",
+    "start_ms": 4746.17,
+    "dur_ms": 465.68,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 5212.03,
+    "dur_ms": 0.21,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 5212.27,
+    "dur_ms": 0.03,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "stage.tool_execution",
+    "start_ms": 5213.67,
+    "dur_ms": 481.54,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "tool.search",
+    "start_ms": 5213.82,
+    "dur_ms": 340.15,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "tool.database_lookup",
+    "start_ms": 5554.04,
+    "dur_ms": 94.38,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "tool.calculator",
+    "start_ms": 5648.49,
+    "dur_ms": 46.61,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "stage.summarize",
+    "start_ms": 5695.28,
+    "dur_ms": 808.55,
+    "status": "OK",
+    "in_tok": 74,
+    "retry_est": null
+  },
+  {
+    "operation": "llm_call",
+    "start_ms": 5695.42,
+    "dur_ms": 808.19,
+    "status": "OK",
+    "in_tok": 74,
+    "retry_est": 37
+  },
+  {
+    "operation": "POST",
+    "start_ms": 5695.69,
+    "dur_ms": 2.24,
+    "status": "ERROR",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference",
+    "start_ms": 5696.49,
+    "dur_ms": 1.13,
+    "status": "ERROR",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference http receive",
+    "start_ms": 5696.61,
+    "dur_ms": 0.07,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "mock_llm.inference",
+    "start_ms": 5696.85,
+    "dur_ms": 0.45,
+    "status": "ERROR",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 5697.4,
+    "dur_ms": 0.17,
+    "status": "ERROR",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 5697.59,
+    "dur_ms": 0.02,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST",
+    "start_ms": 6336.73,
+    "dur_ms": 166.46,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference",
+    "start_ms": 6337.54,
+    "dur_ms": 165.03,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference http receive",
+    "start_ms": 6337.68,
+    "dur_ms": 0.07,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "mock_llm.inference",
+    "start_ms": 6337.92,
+    "dur_ms": 163.85,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 6502.04,
+    "dur_ms": 0.4,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 6502.51,
+    "dur_ms": 0.05,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /tasks http send",
+    "start_ms": 6504.18,
+    "dur_ms": 0.13,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /tasks http send",
+    "start_ms": 6504.34,
+    "dur_ms": 0.02,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "stage.validation",
+    "start_ms": 6504.55,
+    "dur_ms": 994.82,
+    "status": "OK",
+    "in_tok": 58,
+    "retry_est": null
+  },
+  {
+    "operation": "llm_call",
+    "start_ms": 6504.69,
+    "dur_ms": 994.24,
+    "status": "OK",
+    "in_tok": 58,
+    "retry_est": null
+  },
+  {
+    "operation": "POST",
+    "start_ms": 6504.91,
+    "dur_ms": 993.09,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference",
+    "start_ms": 6506.2,
+    "dur_ms": 990.95,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference http receive",
+    "start_ms": 6506.36,
+    "dur_ms": 0.12,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "mock_llm.inference",
+    "start_ms": 6506.64,
+    "dur_ms": 989.55,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 7496.51,
+    "dur_ms": 0.44,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 7497.07,
+    "dur_ms": 0.06,
+    "status": "OK",
+    "in_tok": null,
+    "retry_est": null
+  }
+]

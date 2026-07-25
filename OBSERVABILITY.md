@@ -183,4 +183,8 @@ flowchart TD
     PlanLLM -. retry events .-> PlanLLM
     SummaryLLM -. retry events .-> SummaryLLM
     ValidationLLM -. retry events .-> ValidationLLM
+    Run -. deferred after response .-> Validation
 ```
+
+`stage.validation` may complete after the HTTP response is sent; it runs in a
+tracked background task under the captured request trace context.

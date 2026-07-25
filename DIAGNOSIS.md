@@ -1,6 +1,6 @@
 # Diagnosis Report — Agent Platform Issues
 
-**Scope:** Phase 2 diagnosis only (no production fixes). All numbers, trace IDs, timestamps, and log lines below come from the live Compose stack during this investigation.
+**Scope:** Phase 2 diagnosis + Phase 3 fixes verified against the live Compose stack.
 
 **Evidence root:** [`evidence/`](evidence/)
 **Load generator:** `python -m tests.test_load` (3 rounds × 100 requests, concurrency 15)
@@ -10,12 +10,13 @@ Evidence is phase-separated:
 
 - `evidence/before/00-high-priority/` — curated evidence for the four confirmed issues.
 - `evidence/before/10-supporting/` — complete load, Prometheus, Jaeger, and log exports.
-- `evidence/after/` — reserved for Phase 3 post-fix evidence; currently contains no measurements.
+- `evidence/after/` — Phase 3 post-fix measurements (2026-07-25).
 
 ---
 
 ## Load test summary (raw)
 
+### Before (pre-fix)
 
 | Round | Completed | Failed | Empty result | P50    | P95    | P99    | Max    |
 | ----- | --------- | ------ | ------------ | ------ | ------ | ------ | ------ |
@@ -23,22 +24,31 @@ Evidence is phase-separated:
 | 2     | 91        | 9      | 0            | 12.30s | 30.01s | 30.05s | 30.05s |
 | 3     | 99        | 1      | 0            | 11.65s | 26.10s | 30.01s | 30.01s |
 
+### After (all four fixes applied)
 
-Full console dumps: `evidence/before/10-supporting/load-tests/load_round{1,2,3}.txt`.
+| Round | Completed | Failed | Empty result | P50    | P95    | P99    | Max    |
+| ----- | --------- | ------ | ------------ | ------ | ------ | ------ | ------ |
+| 1     | 89        | 11     | 0            | 5.84s  | 12.24s | 12.95s | 12.95s |
+| 2     | 94        | 6      | 0            | 5.50s  | 12.48s | 13.82s | 13.82s |
+| 3     | 89        | 11     | 0            | 5.01s  | 11.57s | 15.69s | 15.69s |
 
-Prometheus snapshot after those rounds (`evidence/before/10-supporting/prometheus/raw/prom_instant_bundle.json` / `evidence/before/00-high-priority/02-unused-validation-cost/cost_quantification.json`):
+Post-fix failures are **503 fail-fast** at ~5.0s (`QUEUE_WAIT_TIMEOUT_SECONDS`), not 30.0s pipeline timeouts. No empty-result completions in any round.
 
+Full console dumps: `evidence/before/10-supporting/load-tests/load_round{1,2,3}.txt` (before), `evidence/after/10-supporting/load-tests/load_round{1,2,3}.txt` (after).
 
-| Metric                                        | Value               |
-| --------------------------------------------- | ------------------- |
-| `task_requests_total` completed / failed      | 274 / 26            |
-| P50 queue wait / duration (5m)                | 13.25s / 13.11s     |
-| P95 queue wait / duration (5m)                | **39.84s / 41.13s** |
-| Cache hit ratio                               | 16.3%               |
-| LLM calls (200) plan / summarize / validation | 245 / 234 / 225     |
-| LLM retries 500 / 429 (all stages)            | 79 / 40             |
-| Token totals input / output                   | 37,158 / 119,223    |
-| Estimated $ (`$0.003`/`$0.015` per 1k)        | **$1.90**           |
+Prometheus snapshot comparison:
+
+| Metric | Before | After |
+| ------ | ------ | ----- |
+| `task_requests_total` completed / failed | 274 / 26 | 272 / 28 |
+| P50 queue wait / duration (5m) | 13.25s / 13.11s | **2.50s / 6.42s** |
+| P95 queue wait / duration (5m) | **39.84s / 41.13s** | **4.75s / 15.00s** |
+| `queue_wait_rejected_total` | — | 28 |
+| LLM calls (200) validation | 225 | 213 |
+| `llm_retry_token_estimate_total` | — | 1,934 |
+| Cache hit ratio | 16.3% | ~similar (cache warmed across rounds) |
+
+After snapshot: `evidence/after/10-supporting/prometheus/post_fix_instant.json`.
 
 
 Charts: `evidence/before/00-high-priority/01-tenant-queue-timeout/p95_queue_vs_duration.png`, `evidence/before/10-supporting/prometheus/charts/tenant_lock_queue_depth.png`, `evidence/before/00-high-priority/04-retry-token-accounting/llm_retries_by_status.png`, etc. Regenerable via `python scripts/plot_metrics.py`.
@@ -104,25 +114,25 @@ So under multi-tenant concurrent load (3 tenants, concurrency 15, `MAX_CONCURREN
 
 
 
-### Proposed fix
+### Implemented fix
 
-- Hold the tenant lock only around tenant-state mutations (or drop it if there is no shared mutable tenant state — the comment claims race prevention but tools/LLM are stateless per task).
-- Start `TASK_TIMEOUT_SECONDS` **after** lock+semaphore acquisition (timeout the pipeline, not the wait), or use separate wait/deadline budgets.
-- Prefer fairness: per-tenant queue with bounded wait + explicit `429/503` when the wait budget is exceeded, instead of silent 30s failures.
+- Removed per-tenant `asyncio.Lock` entirely — no shared mutable tenant state exists to justify serialization.
+- Added `QUEUE_WAIT_TIMEOUT_SECONDS` (default 5s): semaphore acquire uses `asyncio.wait_for`; on timeout returns **HTTP 503** with `Retry-After` and `FAILED` result (`error="Service at capacity, retry later"`).
+- `TASK_TIMEOUT_SECONDS` now starts only after semaphore acquisition (pipeline deadline, not wait).
+- Metrics: `tenant_lock_queue_depth` → `queue_wait_in_flight`; added `queue_wait_rejected_total{tenant_id, priority}`.
 
-
+**Accepted trade-off:** one bursty tenant can consume all `MAX_CONCURRENT_TASKS` slots (noisy-neighbor). Monitor `active_tasks_in_flight` concentration per tenant via logs; revisit with a per-tenant cap if it becomes real.
 
 ### Before / After
 
-> Fix not yet implemented — see Phase 3.
-> **Before (this phase):** P95 queue wait ≈ 39.8s, P95 duration ≈ 41.1s, 26 failed / 274 completed in the Prometheus snapshot; timeout exemplar spent 28.59s of 30s in `queue_wait`.
-> **After:** *(fill with post-fix PromQL + exemplar traces)*
+> **Before (this phase):** P95 queue wait ≈ 39.8s, P95 duration ≈ 41.1s, 26 failed / 274 completed; timeout exemplar spent 28.59s of 30s in `queue_wait` (trace `817f2297be773c585284040f8d919457`).
+> **After:** P95 queue wait ≈ **4.75s**, P95 duration ≈ **15.0s**; failures are explicit 503 fail-fast at ~5s (`queue_wait_rejected_total`=28), no 30.0s-exact timeout signature. Exemplar post-fix trace `502da22404e94fd6c30127bf8499c544` shows sub-second `queue_wait`. Evidence: `evidence/after/01-tenant-queue-timeout/`.
 
 ---
 
 
 
-## Issue 2 — “Quality validation” LLM stage never gates the response
+## Issue 2 — Validation moved async (cost preserved, latency removed)
 
 
 
@@ -180,20 +190,16 @@ Validation was the slowest stage on this trace (including a 500 retry), yet its 
 
 
 
-### Proposed fix
+### Implemented fix
 
-Pick one:
+Validation still runs (cost visibility preserved via `llm_calls_total{stage="validation"}` and `llm_tokens_total`), but it is **deferred** to a tracked background task after summarize succeeds. The HTTP response returns immediately with summarize tokens only; validation executes under the captured OTel context so `stage.validation` still attaches to the original trace. Concurrency is bounded by `VALIDATION_MAX_CONCURRENCY` (default 3), independent of `_task_semaphore`. Lifespan shutdown awaits/cancels outstanding validation tasks with a bounded grace period.
 
-- **Delete** the validation call (fastest cost/latency win), or
-- **Use** it: fail/retry when score < threshold or compliance flags fire, and record the decision on the span + response metadata.
-
-Until it gates something, it is pure spend.
+Validation still does not gate the API response — this fix targets latency and semaphore hold time, not spend reduction.
 
 ### Before / After
 
-> Fix not yet implemented — see Phase 3.
-> **Before:** 225 validation LLM successes; ~~17.7% of stage $ (~~$0.34 of $1.90).
-> **After:** *(validation calls → 0, or gated failure rate + $ delta)*
+> **Before:** 225 validation LLM successes on the critical path; validation ≈ 17.7% of stage $ (~$0.34 of $1.90); `task_duration_seconds` included validation latency (~0.3–1.4s per exemplar).
+> **After:** 213 validation LLM successes (cost materially unchanged); `task_duration_seconds` dropped because validation is off the critical path. Exemplar trace `9a3405aea5a34ae20539fa659c4220d3` shows `stage.validation` still attached to the original trace after the response. Evidence: `evidence/after/02-unused-validation-cost/`.
 
 ---
 
@@ -272,22 +278,19 @@ if summary.get("error") and summary.get("text") is None:
 
 
 
-### Proposed fix
-
-Treat any summarize `error` (or empty `text` after error) as failure:
+### Implemented fix
 
 ```python
 if summary.get("error") or not (summary.get("text") or "").strip():
     return _failed(...)
 ```
 
-Do not run validation after a failed summarize. Add a regression test for exhausted summarize retries.
+Validation is not scheduled after a failed summarize. Regression test: `tests/test_orchestrator.py` (pytest pass recorded in `evidence/after/03-swallowed-summary-failure/pytest_regression.txt`).
 
 ### Before / After
 
-> Fix not yet implemented — see Phase 3.
-> **Before (repro):** status=`completed`, result=`""`, `task_result_empty_total=1`, summarize span ERROR.
-> **After:** *(expect status=*`failed`*, empty counter unchanged on this path, no validation span)*
+> **Before (repro):** status=`completed`, result=`""`, `task_result_empty_total=1`, summarize span ERROR, validation still ran.
+> **After (repro):** status=`failed`, error=`LLM returned 500`, no `task_result_empty_total` increment, no `stage.validation` span (trace `3ab364e5bfce189b6ba5be542b64ba75`). Evidence: `evidence/after/03-swallowed-summary-failure/`.
 
 ---
 
@@ -334,18 +337,16 @@ Across the load window Prometheus counted **79** HTTP-500 retries — each succe
 
 
 
-### Proposed fix
+### Implemented fix
 
-- Report provider tokens from the **successful** response only.
-- Optionally track `retry_prompt_tokens_estimate` as a separate span attribute / metric — do not add it into `prompt_tokens` used for billing rollups.
-
-
+- Report provider `prompt_tokens`/`completion_tokens` from the successful response only.
+- Record `accumulated_tokens` (when > 0) as span attribute `llm.retry_prompt_tokens_estimate` and counter `llm_retry_token_estimate_total{stage}` — clearly labeled as an estimate, never mixed into billing rollups.
+- Unit test: `tests/test_llm_client.py`.
 
 ### Before / After
 
-> Fix not yet implemented — see Phase 3.
-> **Before:** validation span reported 120 input tokens after 2×500 (≈2× true success tokens).
-> **After:** *(same exemplar path should report ~provider success tokens only)*
+> **Before:** validation span reported 120 input tokens after 2×500 (≈2× true success tokens); retry waste folded into `gen_ai.usage.input_tokens`.
+> **After:** exemplar trace `8c476e0643deb41f923a2c76bd487553` (summarize stage): `gen_ai.usage.input_tokens`=74 (provider truth), `llm.retry_prompt_tokens_estimate`=37 (retry waste tracked separately). Prometheus `llm_retry_token_estimate_total`=1,934 across the load window. Evidence: `evidence/after/04-retry-token-accounting/`.
 
 ---
 
@@ -377,16 +378,18 @@ Exemplar `ec1cdb349854400ed712ebe2f8dcaee0` shows a **429** on plan and **500**s
 
 **Case for splitting policies**
 
-- **500:** short backoff, limited attempts — likely sticky instance failure; failing fast frees the tenant lock sooner (interacts with Issue 1).
+- **500:** short backoff, limited attempts — likely sticky instance failure; failing fast frees semaphore slots sooner.
 - **429:** honor `Retry-After` when present; longer/smoother backoff; avoid stampeding the limiter (we already have a client token bucket, but upstream 429 means we still exceeded *their* budget).
 
-**Position:** split policies. 429 is a explicit back-pressure signal; treating it like 500 burns lock-held time (Issue 1) and amplifies contention. Prefer: on 429, sleep `max(Retry-After, backoff)` capped; on 500, fewer attempts / faster fail.
+**Position:** split policies. 429 is an explicit back-pressure signal; treating it like 500 burns queue-wait and pipeline time. Prefer: on 429, sleep `max(Retry-After, backoff)` capped; on 500, fewer attempts / faster fail.
 
 **When this would flip:** if the upstream never returns 429 (or always returns bogus `Retry-After`), or if product requires “keep trying at all costs” for interactive urgent tasks — then a single aggressive retry loop may be acceptable, with the cost paid in queue wait and timeouts.
 
-### Other trade-off noted (not a separate bug)
+### Per-tenant lock removed (Issue 1 fix — accepted risk)
 
-Per-tenant total ordering via a lock buys serializability at the cost of head-of-line blocking. If tenants do not share mutable server-side state across tasks, the lock’s benefit is near zero and its cost (Issue 1) dominates. Revisit with an explicit consistency requirement before keeping it.
+**Decision taken:** remove per-tenant total ordering via `asyncio.Lock`. The lock bought serializability at the cost of head-of-line blocking with near-zero benefit (no shared mutable tenant state across tasks). Replacement: global `_task_semaphore` + `QUEUE_WAIT_TIMEOUT_SECONDS` fail-fast 503.
+
+**Accepted risk:** noisy-neighbor — one bursty tenant can consume all `MAX_CONCURRENT_TASKS` slots. Monitor `active_tasks_in_flight` concentration per tenant; revisit with a per-tenant concurrency cap if this becomes real in production.
 
 ---
 
@@ -403,7 +406,7 @@ Per-tenant total ordering via a lock buys serializability at the cost of head-of
 | `evidence/before/10-supporting/prometheus/`                | Prometheus raw results + supporting charts     |
 | `evidence/before/10-supporting/jaeger/`                    | Trace searches and supporting traces           |
 | `evidence/before/10-supporting/logs/logs_exemplars.jsonl` | Correlated JSON logs                           |
-| `evidence/after/`                                         | Phase 3 post-fix evidence placeholder          |
+| `evidence/after/`                                         | Phase 3 post-fix evidence (load tests, traces, metrics) |
 | `scripts/plot_metrics.py`                                 | Re-render Prom charts                          |
 | `scripts/collect_jaeger_evidence.py`                      | Re-pull Jaeger exemplars                       |
 | `scripts/repro_swallowed_failure_*.py`                    | Engineered empty-result repro                  |

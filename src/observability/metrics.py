@@ -55,13 +55,15 @@ class MetricsRegistry:
     task_requests: Counter | _Addable
     task_duration: Histogram | _Recordable
     task_queue_wait: Histogram | _Recordable
-    tenant_lock_queue_depth: UpDownCounter | _Addable
+    queue_wait_in_flight: UpDownCounter | _Addable
+    queue_wait_rejected: Counter | _Addable
     active_tasks: UpDownCounter | _Addable
     cache_hits: Counter | _Addable
     cache_misses: Counter | _Addable
     llm_call_duration: Histogram | _Recordable
     llm_calls: Counter | _Addable
     llm_retries: Counter | _Addable
+    llm_retry_token_estimate: Counter | _Addable
     llm_tokens: Counter | _Addable
     tool_duration: Histogram | _Recordable
     task_result_empty: Counter | _Addable
@@ -81,12 +83,17 @@ class MetricsRegistry:
             ),
             task_queue_wait=meter.create_histogram(
                 MetricName.TASK_QUEUE_WAIT,
-                description="Time waiting for tenant lock + concurrency semaphore",
+                description="Time waiting for concurrency semaphore",
                 unit="s",
             ),
-            tenant_lock_queue_depth=meter.create_up_down_counter(
-                MetricName.TENANT_LOCK_QUEUE_DEPTH,
-                description="Tasks currently waiting on a per-tenant lock",
+            queue_wait_in_flight=meter.create_up_down_counter(
+                MetricName.QUEUE_WAIT_IN_FLIGHT,
+                description="Tasks currently waiting on the concurrency semaphore",
+                unit="1",
+            ),
+            queue_wait_rejected=meter.create_counter(
+                MetricName.QUEUE_WAIT_REJECTED,
+                description="Tasks rejected after queue wait timeout (503)",
                 unit="1",
             ),
             active_tasks=meter.create_up_down_counter(
@@ -119,6 +126,11 @@ class MetricsRegistry:
                 description="LLM retry attempts",
                 unit="1",
             ),
+            llm_retry_token_estimate=meter.create_counter(
+                MetricName.LLM_RETRY_TOKEN_ESTIMATE,
+                description="Estimated prompt tokens consumed by failed retry attempts",
+                unit="1",
+            ),
             llm_tokens=meter.create_counter(
                 MetricName.LLM_TOKENS,
                 description="LLM tokens consumed",
@@ -145,13 +157,15 @@ class MetricsRegistry:
             task_requests=add,
             task_duration=record,
             task_queue_wait=record,
-            tenant_lock_queue_depth=add,
+            queue_wait_in_flight=add,
+            queue_wait_rejected=add,
             active_tasks=add,
             cache_hits=add,
             cache_misses=add,
             llm_call_duration=record,
             llm_calls=add,
             llm_retries=add,
+            llm_retry_token_estimate=add,
             llm_tokens=add,
             tool_duration=record,
             task_result_empty=add,

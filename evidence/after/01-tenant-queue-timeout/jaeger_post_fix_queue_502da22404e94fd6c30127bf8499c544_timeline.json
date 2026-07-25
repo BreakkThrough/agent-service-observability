@@ -1,0 +1,282 @@
+[
+  {
+    "operation": "POST /tasks",
+    "start_ms": 0.0,
+    "dur_ms": 15686.08,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /tasks http receive",
+    "start_ms": 0.1,
+    "dur_ms": 40.49,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "queue_wait",
+    "start_ms": 41.17,
+    "dur_ms": 4099.56,
+    "status": "OK",
+    "stage": "queue_wait"
+  },
+  {
+    "operation": "run_task",
+    "start_ms": 4140.8,
+    "dur_ms": 11544.74,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "stage.plan",
+    "start_ms": 4140.84,
+    "dur_ms": 10530.32,
+    "status": "OK",
+    "stage": "plan"
+  },
+  {
+    "operation": "llm_call",
+    "start_ms": 4141.0,
+    "dur_ms": 10529.96,
+    "status": "OK",
+    "stage": "plan"
+  },
+  {
+    "operation": "POST",
+    "start_ms": 4141.21,
+    "dur_ms": 3.29,
+    "status": "ERROR",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference",
+    "start_ms": 4142.77,
+    "dur_ms": 1.27,
+    "status": "ERROR",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference http receive",
+    "start_ms": 4142.9,
+    "dur_ms": 0.01,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "mock_llm.inference",
+    "start_ms": 4143.09,
+    "dur_ms": 0.55,
+    "status": "ERROR",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 4143.73,
+    "dur_ms": 0.19,
+    "status": "ERROR",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 4143.95,
+    "dur_ms": 0.07,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST",
+    "start_ms": 4677.62,
+    "dur_ms": 9992.83,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference",
+    "start_ms": 4678.69,
+    "dur_ms": 9990.99,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference http receive",
+    "start_ms": 4678.81,
+    "dur_ms": 0.07,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "mock_llm.inference",
+    "start_ms": 4679.05,
+    "dur_ms": 9990.18,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 14669.41,
+    "dur_ms": 0.2,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 14669.65,
+    "dur_ms": 0.03,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "stage.tool_execution",
+    "start_ms": 14671.21,
+    "dur_ms": 264.16,
+    "status": "OK",
+    "stage": "tool_execution"
+  },
+  {
+    "operation": "tool.search",
+    "start_ms": 14671.35,
+    "dur_ms": 145.06,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "tool.database_lookup",
+    "start_ms": 14816.48,
+    "dur_ms": 95.8,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "tool.calculator",
+    "start_ms": 14912.34,
+    "dur_ms": 22.93,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "stage.summarize",
+    "start_ms": 14935.46,
+    "dur_ms": 750.01,
+    "status": "OK",
+    "stage": "summarize"
+  },
+  {
+    "operation": "llm_call",
+    "start_ms": 14935.6,
+    "dur_ms": 749.66,
+    "status": "OK",
+    "stage": "summarize"
+  },
+  {
+    "operation": "POST",
+    "start_ms": 14935.86,
+    "dur_ms": 748.98,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference",
+    "start_ms": 14936.63,
+    "dur_ms": 747.7,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference http receive",
+    "start_ms": 14936.75,
+    "dur_ms": 0.08,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "mock_llm.inference",
+    "start_ms": 14937.0,
+    "dur_ms": 746.88,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 15684.07,
+    "dur_ms": 0.2,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 15684.3,
+    "dur_ms": 0.03,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /tasks http send",
+    "start_ms": 15685.85,
+    "dur_ms": 0.16,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /tasks http send",
+    "start_ms": 15686.05,
+    "dur_ms": 0.02,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "stage.validation",
+    "start_ms": 15980.23,
+    "dur_ms": 6232.96,
+    "status": "OK",
+    "stage": "validation"
+  },
+  {
+    "operation": "llm_call",
+    "start_ms": 15980.36,
+    "dur_ms": 6232.55,
+    "status": "OK",
+    "stage": "validation"
+  },
+  {
+    "operation": "POST",
+    "start_ms": 15980.58,
+    "dur_ms": 6231.47,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference",
+    "start_ms": 15981.15,
+    "dur_ms": 6230.33,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference http receive",
+    "start_ms": 15981.25,
+    "dur_ms": 0.05,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "mock_llm.inference",
+    "start_ms": 15981.44,
+    "dur_ms": 6229.56,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 22211.18,
+    "dur_ms": 0.22,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /v1/inference http send",
+    "start_ms": 22211.44,
+    "dur_ms": 0.04,
+    "status": "OK",
+    "stage": null
+  }
+]
