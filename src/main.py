@@ -1,19 +1,39 @@
 """FastAPI application — Agent Execution Service.
 
 Provides the HTTP API for submitting and querying agent tasks.
+Observability is wired via lifespan (init on startup, flush on shutdown).
 """
 
-import uuid
-import time
-import asyncio
-from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
-from typing import Optional
-from src.models import Priority, TaskStatus, TaskResult
-from src.orchestrator import run_task
-from src.config import MAX_CONCURRENT_TASKS, TASK_TIMEOUT_SECONDS
+from __future__ import annotations
 
-app = FastAPI(title="Agent Execution Service")
+import asyncio
+import logging
+import time
+import uuid
+from contextlib import asynccontextmanager
+from typing import Optional
+
+from fastapi import FastAPI, HTTPException
+from opentelemetry import trace
+from opentelemetry.trace import Status, StatusCode
+from pydantic import BaseModel, Field
+
+from src.config import MAX_CONCURRENT_TASKS, TASK_TIMEOUT_SECONDS
+from src.models import Priority, TaskResult, TaskStatus
+from src.observability import (
+    MetricLabel,
+    PipelineStage,
+    RequestContext,
+    SpanAttr,
+    get_metrics,
+    get_tracer,
+    init_observability,
+    shutdown_observability,
+)
+from src.orchestrator import run_task
+
+logger = logging.getLogger(__name__)
+tracer = get_tracer(__name__)
 
 # Task storage
 task_store: dict[str, TaskResult] = {}
@@ -29,9 +49,23 @@ _task_semaphore = asyncio.Semaphore(MAX_CONCURRENT_TASKS)
 _tenant_locks: dict[str, asyncio.Lock] = {}
 
 
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Providers + FastAPI instrumentation are wired at import time
+    # (middleware cannot be added after the app has started).
+    yield
+    shutdown_observability()
+
+
+app = FastAPI(title="Agent Execution Service", lifespan=lifespan)
+
+# Wire OTel before uvicorn freezes the middleware stack
+init_observability(app)
+
+
 class CreateTaskBody(BaseModel):
-    task_description: str
-    tenant_id: str
+    task_description: str = Field(..., min_length=1, max_length=8_000)
+    tenant_id: str = Field(..., min_length=1, max_length=128)
     priority: Priority = Priority.NORMAL
 
 
@@ -47,62 +81,219 @@ class TaskResponse(BaseModel):
     completed_at: Optional[float] = None
 
 
+def _bounded_labels(*, tenant_id: str, priority: Priority, status: str) -> dict[str, str]:
+    """Metric labels — only bounded sets (cardinality discipline)."""
+    return {
+        MetricLabel.TENANT_ID: tenant_id,
+        MetricLabel.PRIORITY: priority.value,
+        MetricLabel.STATUS: status,
+    }
+
+
 @app.post("/tasks", response_model=TaskResponse)
 async def create_task(body: CreateTaskBody):
     task_id = str(uuid.uuid4())
-
-    # Cache key: tenant + description (priority excluded because
-    # task results are priority-independent in the current design)
-    cache_key = f"{body.tenant_id}:{body.task_description}"
-    if cache_key in _response_cache:
-        cached = _response_cache[cache_key]
-        result = TaskResult(
-            task_id=task_id, status=TaskStatus.COMPLETED,
-            tenant_id=body.tenant_id, priority=body.priority,
-            result=cached.get("result"),
-            token_usage={"prompt_tokens": 0, "completion_tokens": 0},
-            created_at=time.time(), completed_at=time.time(),
-        )
-        task_store[task_id] = result
-        return _to_response(result)
-
-    # Execute the task (bounded by concurrency limit)
-    task_store[task_id] = TaskResult(
-        task_id=task_id, status=TaskStatus.PENDING,
-        tenant_id=body.tenant_id, priority=body.priority,
+    metrics = get_metrics()
+    started = time.perf_counter()
+    span = trace.get_current_span()
+    span.set_attributes(
+        {
+            SpanAttr.TASK_ID: task_id,
+            SpanAttr.TENANT_ID: body.tenant_id,
+            SpanAttr.PRIORITY: body.priority.value,
+        }
     )
 
-    async def _guarded_execute():
-        lock = _tenant_locks.setdefault(body.tenant_id, asyncio.Lock())
-        async with lock:
-            async with _task_semaphore:
+    with RequestContext.bind(
+        task_id=task_id,
+        tenant_id=body.tenant_id,
+        priority=body.priority.value,
+    ):
+        logger.info(
+            "task.received",
+            extra={
+                "event": "task.received",
+                "description_length": len(body.task_description),
+            },
+        )
+
+        # Cache key: tenant + description (priority excluded because
+        # task results are priority-independent in the current design)
+        cache_key = f"{body.tenant_id}:{body.task_description}"
+        if cache_key in _response_cache:
+            cached = _response_cache[cache_key]
+            result = TaskResult(
+                task_id=task_id,
+                status=TaskStatus.COMPLETED,
+                tenant_id=body.tenant_id,
+                priority=body.priority,
+                result=cached.get("result"),
+                token_usage={"prompt_tokens": 0, "completion_tokens": 0},
+                created_at=time.time(),
+                completed_at=time.time(),
+            )
+            task_store[task_id] = result
+            metrics.cache_hits.add(
+                1,
+                {
+                    MetricLabel.TENANT_ID: body.tenant_id,
+                    MetricLabel.PRIORITY: body.priority.value,
+                },
+            )
+            _record_task_outcome(result, started, cache_hit=True)
+            return _to_response(result)
+
+        metrics.cache_misses.add(
+            1,
+            {
+                MetricLabel.TENANT_ID: body.tenant_id,
+                MetricLabel.PRIORITY: body.priority.value,
+            },
+        )
+
+        task_store[task_id] = TaskResult(
+            task_id=task_id,
+            status=TaskStatus.PENDING,
+            tenant_id=body.tenant_id,
+            priority=body.priority,
+        )
+
+        try:
+            result = await asyncio.wait_for(
+                _guarded_execute(task_id, body),
+                timeout=TASK_TIMEOUT_SECONDS,
+            )
+        except asyncio.TimeoutError:
+            result = TaskResult(
+                task_id=task_id,
+                status=TaskStatus.FAILED,
+                tenant_id=body.tenant_id,
+                priority=body.priority,
+                error="Task execution exceeded time limit",
+                token_usage={"prompt_tokens": 0, "completion_tokens": 0},
+                created_at=time.time(),
+                completed_at=time.time(),
+            )
+            span.set_status(Status(StatusCode.ERROR, "timeout"))
+
+        task_store[task_id] = result
+
+        if result.status == TaskStatus.COMPLETED:
+            _response_cache[cache_key] = {"result": result.result}
+
+        _record_task_outcome(result, started, cache_hit=False)
+        return _to_response(result)
+
+
+async def _guarded_execute(task_id: str, body: CreateTaskBody) -> TaskResult:
+    """Acquire tenant lock + concurrency semaphore, then run the pipeline.
+
+    ``queue_wait`` and ``run_task`` are sibling spans under the FastAPI root
+    span — wait must end before execution starts for accurate timings.
+    """
+    metrics = get_metrics()
+    lock = _tenant_locks.setdefault(body.tenant_id, asyncio.Lock())
+    queue_labels: dict[str, str] = {
+        MetricLabel.TENANT_ID: body.tenant_id,
+        MetricLabel.PRIORITY: body.priority.value,
+    }
+
+    wait_started = time.perf_counter()
+    depth_held = True
+    metrics.tenant_lock_queue_depth.add(1, queue_labels)
+
+    lock_acquired = False
+    sem_acquired = False
+    try:
+        with tracer.start_as_current_span("queue_wait") as wait_span:
+            wait_span.set_attributes(
+                {
+                    SpanAttr.TASK_ID: task_id,
+                    SpanAttr.TENANT_ID: body.tenant_id,
+                    SpanAttr.PRIORITY: body.priority.value,
+                    SpanAttr.STAGE: PipelineStage.QUEUE_WAIT,
+                }
+            )
+            with RequestContext.stage(PipelineStage.QUEUE_WAIT):
+                await lock.acquire()
+                lock_acquired = True
+                await _task_semaphore.acquire()
+                sem_acquired = True
+
+                wait_seconds = time.perf_counter() - wait_started
+                metrics.task_queue_wait.record(wait_seconds, queue_labels)
+                wait_span.set_attribute("queue.wait_seconds", wait_seconds)
+
+        metrics.tenant_lock_queue_depth.add(-1, queue_labels)
+        depth_held = False
+
+        metrics.active_tasks.add(1, queue_labels)
+        try:
+            with tracer.start_as_current_span("run_task") as run_span:
+                run_span.set_attributes(
+                    {
+                        SpanAttr.TASK_ID: task_id,
+                        SpanAttr.TENANT_ID: body.tenant_id,
+                        SpanAttr.PRIORITY: body.priority.value,
+                    }
+                )
                 return await run_task(
                     task_id=task_id,
                     description=body.task_description,
                     tenant_id=body.tenant_id,
                     priority=body.priority,
                 )
+        finally:
+            metrics.active_tasks.add(-1, queue_labels)
+    finally:
+        if depth_held:
+            metrics.tenant_lock_queue_depth.add(-1, queue_labels)
+        if sem_acquired:
+            _task_semaphore.release()
+        if lock_acquired:
+            lock.release()
 
-    # Enforce task-level deadline: clients should not wait indefinitely
-    try:
-        result = await asyncio.wait_for(
-            _guarded_execute(), timeout=TASK_TIMEOUT_SECONDS,
+
+def _record_task_outcome(
+    result: TaskResult,
+    started: float,
+    *,
+    cache_hit: bool,
+) -> None:
+    metrics = get_metrics()
+    duration = time.perf_counter() - started
+    labels = _bounded_labels(
+        tenant_id=result.tenant_id,
+        priority=result.priority,
+        status=result.status.value,
+    )
+    metrics.task_requests.add(1, labels)
+    metrics.task_duration.record(duration, labels)
+
+    if (
+        result.status == TaskStatus.COMPLETED
+        and not (result.result and result.result.strip())
+    ):
+        metrics.task_result_empty.add(
+            1,
+            {
+                MetricLabel.TENANT_ID: result.tenant_id,
+                MetricLabel.PRIORITY: result.priority.value,
+            },
         )
-    except asyncio.TimeoutError:
-        result = TaskResult(
-            task_id=task_id, status=TaskStatus.FAILED,
-            tenant_id=body.tenant_id, priority=body.priority,
-            error="Task execution exceeded time limit",
-            token_usage={"prompt_tokens": 0, "completion_tokens": 0},
-            created_at=time.time(), completed_at=time.time(),
-        )
-    task_store[task_id] = result
 
-    # Cache successful responses for future identical requests
-    if result.status == TaskStatus.COMPLETED:
-        _response_cache[cache_key] = {"result": result.result}
-
-    return _to_response(result)
+    event = "task.completed" if result.status == TaskStatus.COMPLETED else "task.failed"
+    logger.info(
+        event,
+        extra={
+            "event": event,
+            "status": result.status.value,
+            "duration_seconds": round(duration, 4),
+            "cache_hit": cache_hit,
+            "has_result": bool(result.result),
+            "error_type": type(result.error).__name__ if result.error else "",
+        },
+    )
 
 
 @app.get("/tasks/{task_id}", response_model=TaskResponse)
@@ -119,9 +310,13 @@ async def health():
 
 def _to_response(r: TaskResult) -> TaskResponse:
     return TaskResponse(
-        task_id=r.task_id, status=r.status,
-        tenant_id=r.tenant_id, priority=r.priority,
-        result=r.result, error=r.error,
+        task_id=r.task_id,
+        status=r.status,
+        tenant_id=r.tenant_id,
+        priority=r.priority,
+        result=r.result,
+        error=r.error,
         token_usage=r.token_usage,
-        created_at=r.created_at, completed_at=r.completed_at,
+        created_at=r.created_at,
+        completed_at=r.completed_at,
     )

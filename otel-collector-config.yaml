@@ -1,0 +1,79 @@
+# OpenTelemetry Collector — vendor-neutral telemetry router.
+#
+# App code only speaks OTLP. This file decides where signals land.
+# To route to a cloud backend later, add an exporter block below and
+# reference it from the relevant pipeline — zero application changes.
+#
+# ---------------------------------------------------------------------------
+# Cloud exporter examples (uncomment + fill credentials via env, not files):
+#
+# exporters:
+#   otlphttp/newrelic:
+#     endpoint: https://otlp.nr-data.net:4318
+#     headers:
+#       api-key: ${NEW_RELIC_LICENSE_KEY}
+#
+#   otlphttp/datadog:
+#     endpoint: https://otel-intake.datadoghq.com
+#     headers:
+#       dd-api-key: ${DD_API_KEY}
+#
+#   googlecloud: {}          # requires Workload Identity / ADC
+#
+#   otlp/honeycomb:
+#     endpoint: api.honeycomb.io:443
+#     headers:
+#       x-honeycomb-team: ${HONEYCOMB_API_KEY}
+#
+# Then add e.g. `otlphttp/newrelic` to pipelines.traces/logs/metrics exporters.
+# ---------------------------------------------------------------------------
+
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch:
+    timeout: 5s
+    send_batch_size: 1024
+  resource:
+    attributes:
+      - key: deployment.environment
+        value: local
+        action: upsert
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 256
+    spike_limit_mib: 64
+
+exporters:
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+
+  # Placeholder sink — swap for Loki / Cloud Logging / Datadog / file later.
+  # Example file exporter (ensure the path is writable by the collector user):
+  #   file/logs:
+  #     path: /var/log/otel/logs.json
+  debug:
+    verbosity: basic
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [otlp/jaeger, debug]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [debug]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, resource, batch]
+      exporters: [debug]
