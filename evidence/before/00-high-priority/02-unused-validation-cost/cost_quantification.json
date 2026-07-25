@@ -1,0 +1,62 @@
+{
+  "pricing": {
+    "TOKEN_COST_PER_1K_INPUT": 0.003,
+    "TOKEN_COST_PER_1K_OUTPUT": 0.015
+  },
+  "prometheus_tokens": {
+    "input": 37158.0,
+    "output": 119223.0,
+    "usd_input": 0.111474,
+    "usd_output": 1.788345,
+    "usd_total": 1.899819
+  },
+  "llm_calls_by_stage": {
+    "plan": 245.0,
+    "summarize": 234.0,
+    "validation": 225.0
+  },
+  "llm_retries": {
+    "('plan', '500')": 23.0,
+    "('plan', '429')": 11.0,
+    "('validation', '500')": 31.0,
+    "('validation', '429')": 12.0,
+    "('summarize', '429')": 17.0,
+    "('summarize', '500')": 25.0
+  },
+  "task_requests": {
+    "completed": 274.0,
+    "failed": 26.0
+  },
+  "p95_queue_wait_s": 39.836956521739104,
+  "p95_duration_s": 41.134074226832695,
+  "p50_queue_wait_s": 13.25,
+  "p50_duration_s": 13.112513606924193,
+  "cache_hit_ratio": 0.16333333333333333,
+  "trace_window_stage_cost": {
+    "per_1k_input": 0.003,
+    "per_1k_output": 0.015,
+    "by_stage": {
+      "plan": {
+        "input": 1746.0,
+        "output": 11506.0,
+        "spans": 73,
+        "usd": 0.177828
+      },
+      "summarize": {
+        "input": 5804.0,
+        "output": 21621.0,
+        "spans": 72,
+        "usd": 0.341727
+      },
+      "validation": {
+        "input": 4490.0,
+        "output": 6529.0,
+        "spans": 72,
+        "usd": 0.111405
+      }
+    },
+    "note": "Estimated from gen_ai.usage.* on stage.* spans in Jaeger search window"
+  },
+  "validation_usd_share_of_trace_window": 0.1766,
+  "validation_usd_estimated_from_prom_total": 0.33544
+}

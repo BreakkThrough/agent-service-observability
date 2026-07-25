@@ -1,0 +1,29 @@
+
+operation                       start_offset_ms duration_ms status task_id                              stage
+---------                       --------------- ----------- ------ -------                              -----
+POST /tasks                                   0    30000.04 ERROR  4242bb7f-094c-4dd2-afff-65890d12b04c
+POST /tasks http receive                   0.11        0.05 OK
+queue_wait                                 0.54    28594.07 OK     4242bb7f-094c-4dd2-afff-65890d12b04c queue_wait
+run_task                               28594.65     1404.17 OK     4242bb7f-094c-4dd2-afff-65890d12b04c
+stage.plan                             28594.68      568.51 OK     4242bb7f-094c-4dd2-afff-65890d12b04c plan
+llm_call                               28594.84      568.03 OK     4242bb7f-094c-4dd2-afff-65890d12b04c plan
+POST                                   28595.11      567.17 OK
+POST /v1/inference                     28596.07       565.6 OK
+POST /v1/inference http receive        28596.24         0.1 OK
+mock_llm.inference                     28596.51      564.64 OK
+POST /v1/inference http send           29161.35        0.25 OK
+POST /v1/inference http send           29161.64        0.03 OK
+stage.tool_execution                   29163.27      400.89 OK     4242bb7f-094c-4dd2-afff-65890d12b04c tool_execution
+tool.search                            29163.54      213.32 OK
+tool.database_lookup                   29376.93      140.12 OK
+tool.calculator                         29517.2       46.85 OK
+stage.summarize                        29564.22      434.59 OK     4242bb7f-094c-4dd2-afff-65890d12b04c summarize
+llm_call                               29564.35      434.44 OK     4242bb7f-094c-4dd2-afff-65890d12b04c summarize
+POST                                   29564.62       434.1 OK
+POST /v1/inference                      29565.5      877.71 OK
+POST /v1/inference http receive        29565.62        0.01 OK
+mock_llm.inference                     29565.77      877.18 OK
+POST /tasks http send                  29999.58        0.28 OK
+POST /tasks http send                  29999.98        0.06 OK
+POST /v1/inference http send           30443.14        0.04 OK
+POST /v1/inference http send            30443.2        0.01 OK

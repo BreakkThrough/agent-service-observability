@@ -1,0 +1,68 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "stage": "plan",
+          "status_code": "500"
+        },
+        "value": [
+          1784975896.863,
+          "23"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "plan",
+          "status_code": "429"
+        },
+        "value": [
+          1784975896.863,
+          "11"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "validation",
+          "status_code": "500"
+        },
+        "value": [
+          1784975896.863,
+          "31"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "validation",
+          "status_code": "429"
+        },
+        "value": [
+          1784975896.863,
+          "12"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "summarize",
+          "status_code": "429"
+        },
+        "value": [
+          1784975896.863,
+          "17"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "summarize",
+          "status_code": "500"
+        },
+        "value": [
+          1784975896.863,
+          "25"
+        ]
+      }
+    ]
+  }
+}
