@@ -36,8 +36,6 @@ jobs:
   audit:
     name: Dependency audit
     runs-on: ubuntu-latest
-    # Advisory until runtime pins are bumped past known CVEs.
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
 
@@ -52,4 +50,6 @@ jobs:
           pip install -r requirements-dev.txt
 
       - name: Audit runtime dependencies
+        # Advisory until runtime pins are bumped past known CVEs.
+        continue-on-error: true
         run: pip-audit -r requirements.txt
