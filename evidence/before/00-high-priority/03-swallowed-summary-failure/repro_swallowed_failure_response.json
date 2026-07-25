@@ -1,0 +1,23 @@
+{
+  "request": {
+    "task_description": "ENGINEERED_REPRO swallowed-failure unique-1784976134",
+    "tenant_id": "tenant-repro-swallowed",
+    "priority": "urgent"
+  },
+  "response": {
+    "task_id": "327414e6-8108-4a49-9c99-ec4cec6ba94e",
+    "status": "completed",
+    "tenant_id": "tenant-repro-swallowed",
+    "priority": "urgent",
+    "result": "",
+    "error": null,
+    "token_usage": {
+      "prompt_tokens": 143,
+      "completion_tokens": 100
+    },
+    "created_at": 1784976134.098937,
+    "completed_at": 1784976136.295994
+  },
+  "elapsed_s": 2.27,
+  "label": "ENGINEERED_REPRODUCTION"
+}

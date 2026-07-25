@@ -1,0 +1,3 @@
+﻿# HELP task_result_empty_total Completed tasks that returned an empty result
+# TYPE task_result_empty_total counter
+task_result_empty_total{priority="urgent",tenant_id="tenant-repro-swallowed"} 1.0

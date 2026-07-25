@@ -1,0 +1,314 @@
+{
+  "task_requests_by_status": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "status": "completed"
+          },
+          "value": [
+            1784975896.843,
+            "274"
+          ]
+        },
+        {
+          "metric": {
+            "status": "failed"
+          },
+          "value": [
+            1784975896.843,
+            "26"
+          ]
+        }
+      ]
+    }
+  },
+  "task_result_empty_by_tenant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": []
+    }
+  },
+  "llm_calls_by_stage_status": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "stage": "plan",
+            "status_code": "200"
+          },
+          "value": [
+            1784975896.857,
+            "245"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "summarize",
+            "status_code": "200"
+          },
+          "value": [
+            1784975896.857,
+            "234"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "validation",
+            "status_code": "200"
+          },
+          "value": [
+            1784975896.857,
+            "225"
+          ]
+        }
+      ]
+    }
+  },
+  "llm_retries_by_stage_status": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "stage": "plan",
+            "status_code": "500"
+          },
+          "value": [
+            1784975896.863,
+            "23"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "plan",
+            "status_code": "429"
+          },
+          "value": [
+            1784975896.863,
+            "11"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "validation",
+            "status_code": "500"
+          },
+          "value": [
+            1784975896.863,
+            "31"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "validation",
+            "status_code": "429"
+          },
+          "value": [
+            1784975896.863,
+            "12"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "summarize",
+            "status_code": "429"
+          },
+          "value": [
+            1784975896.863,
+            "17"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "summarize",
+            "status_code": "500"
+          },
+          "value": [
+            1784975896.863,
+            "25"
+          ]
+        }
+      ]
+    }
+  },
+  "llm_tokens_by_type_tenant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "tenant_id": "tenant-alpha",
+            "token_type": "input"
+          },
+          "value": [
+            1784975896.89,
+            "12981"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-alpha",
+            "token_type": "output"
+          },
+          "value": [
+            1784975896.89,
+            "42173"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-beta",
+            "token_type": "input"
+          },
+          "value": [
+            1784975896.89,
+            "12292"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-beta",
+            "token_type": "output"
+          },
+          "value": [
+            1784975896.89,
+            "39775"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-gamma",
+            "token_type": "input"
+          },
+          "value": [
+            1784975896.89,
+            "11885"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-gamma",
+            "token_type": "output"
+          },
+          "value": [
+            1784975896.89,
+            "37275"
+          ]
+        }
+      ]
+    }
+  },
+  "cache_hit_ratio_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1784975896.896,
+            "0.16333333333333333"
+          ]
+        }
+      ]
+    }
+  },
+  "p95_queue_wait_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1784975896.921,
+            "39.836956521739104"
+          ]
+        }
+      ]
+    }
+  },
+  "p95_duration_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1784975896.927,
+            "41.134074226832695"
+          ]
+        }
+      ]
+    }
+  },
+  "p50_queue_wait_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1784975896.934,
+            "13.25"
+          ]
+        }
+      ]
+    }
+  },
+  "p50_duration_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1784975896.941,
+            "13.112513606924193"
+          ]
+        }
+      ]
+    }
+  },
+  "avg_queue_wait": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1784975896.949,
+            "13.054762717213888"
+          ]
+        }
+      ]
+    }
+  },
+  "avg_duration": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1784975896.955,
+            "13.024614982081877"
+          ]
+        }
+      ]
+    }
+  }
+}

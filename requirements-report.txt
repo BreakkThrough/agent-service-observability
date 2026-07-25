@@ -1,0 +1,2 @@
+# Report-only deps (not installed into the service image)
+matplotlib==3.9.2

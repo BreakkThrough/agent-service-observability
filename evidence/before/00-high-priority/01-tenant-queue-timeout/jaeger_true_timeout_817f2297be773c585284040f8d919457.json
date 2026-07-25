@@ -1,0 +1,1708 @@
+﻿{
+    "data":  [
+                 {
+                     "traceID":  "817f2297be773c585284040f8d919457",
+                     "spans":  [
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "bc77a41fc33e614a",
+                                       "operationName":  "POST /tasks http receive",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "8a1f3c90d51f60c0"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975744184494,
+                                       "duration":  50,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "asgi.event.type",
+                                                        "type":  "string",
+                                                        "value":  "http.request"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p1",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "7716b74cc1d01b88",
+                                       "operationName":  "POST /v1/inference http send",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "fa2c6ac356a0a0a4"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975773346019,
+                                       "duration":  27,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "asgi.event.type",
+                                                        "type":  "string",
+                                                        "value":  "http.response.body"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p2",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "1ea3b868026d1e8d",
+                                       "operationName":  "POST /v1/inference http receive",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "fa2c6ac356a0a0a4"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975772780623,
+                                       "duration":  95,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "asgi.event.type",
+                                                        "type":  "string",
+                                                        "value":  "http.request"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p2",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "69f69191886a67a0",
+                                       "operationName":  "POST /v1/inference http send",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "fa2c6ac356a0a0a4"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975773345732,
+                                       "duration":  254,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "asgi.event.type",
+                                                        "type":  "string",
+                                                        "value":  "http.response.start"
+                                                    },
+                                                    {
+                                                        "key":  "http.status_code",
+                                                        "type":  "int64",
+                                                        "value":  200
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p2",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "1d8b618d0f58fc11",
+                                       "operationName":  "queue_wait",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "8a1f3c90d51f60c0"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975744184927,
+                                       "duration":  28594068,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "task.id",
+                                                        "type":  "string",
+                                                        "value":  "4242bb7f-094c-4dd2-afff-65890d12b04c"
+                                                    },
+                                                    {
+                                                        "key":  "tenant.id",
+                                                        "type":  "string",
+                                                        "value":  "tenant-gamma"
+                                                    },
+                                                    {
+                                                        "key":  "task.priority",
+                                                        "type":  "string",
+                                                        "value":  "urgent"
+                                                    },
+                                                    {
+                                                        "key":  "pipeline.stage",
+                                                        "type":  "string",
+                                                        "value":  "queue_wait"
+                                                    },
+                                                    {
+                                                        "key":  "queue.wait_seconds",
+                                                        "type":  "float64",
+                                                        "value":  28.59575449199974
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p3",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "5ec2b13572e619aa",
+                                       "operationName":  "llm_call",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "fc5b25586eebee7b"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975772779220,
+                                       "duration":  568026,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "gen_ai.system",
+                                                        "type":  "string",
+                                                        "value":  "mock_llm"
+                                                    },
+                                                    {
+                                                        "key":  "gen_ai.request.model",
+                                                        "type":  "string",
+                                                        "value":  "mock-gpt-4"
+                                                    },
+                                                    {
+                                                        "key":  "gen_ai.operation.name",
+                                                        "type":  "string",
+                                                        "value":  "chat"
+                                                    },
+                                                    {
+                                                        "key":  "pipeline.stage",
+                                                        "type":  "string",
+                                                        "value":  "plan"
+                                                    },
+                                                    {
+                                                        "key":  "gen_ai.prompt.length",
+                                                        "type":  "int64",
+                                                        "value":  85
+                                                    },
+                                                    {
+                                                        "key":  "retry.max_attempts",
+                                                        "type":  "int64",
+                                                        "value":  5
+                                                    },
+                                                    {
+                                                        "key":  "task.id",
+                                                        "type":  "string",
+                                                        "value":  "4242bb7f-094c-4dd2-afff-65890d12b04c"
+                                                    },
+                                                    {
+                                                        "key":  "tenant.id",
+                                                        "type":  "string",
+                                                        "value":  "tenant-gamma"
+                                                    },
+                                                    {
+                                                        "key":  "gen_ai.usage.input_tokens",
+                                                        "type":  "int64",
+                                                        "value":  20
+                                                    },
+                                                    {
+                                                        "key":  "gen_ai.usage.output_tokens",
+                                                        "type":  "int64",
+                                                        "value":  97
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p4",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "d79b5aaa7b507850",
+                                       "operationName":  "llm_call",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "c8c581aa71e74e53"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975773748731,
+                                       "duration":  434435,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "gen_ai.system",
+                                                        "type":  "string",
+                                                        "value":  "mock_llm"
+                                                    },
+                                                    {
+                                                        "key":  "gen_ai.request.model",
+                                                        "type":  "string",
+                                                        "value":  "mock-gpt-4"
+                                                    },
+                                                    {
+                                                        "key":  "gen_ai.operation.name",
+                                                        "type":  "string",
+                                                        "value":  "chat"
+                                                    },
+                                                    {
+                                                        "key":  "pipeline.stage",
+                                                        "type":  "string",
+                                                        "value":  "summarize"
+                                                    },
+                                                    {
+                                                        "key":  "gen_ai.prompt.length",
+                                                        "type":  "int64",
+                                                        "value":  348
+                                                    },
+                                                    {
+                                                        "key":  "retry.max_attempts",
+                                                        "type":  "int64",
+                                                        "value":  5
+                                                    },
+                                                    {
+                                                        "key":  "task.id",
+                                                        "type":  "string",
+                                                        "value":  "4242bb7f-094c-4dd2-afff-65890d12b04c"
+                                                    },
+                                                    {
+                                                        "key":  "tenant.id",
+                                                        "type":  "string",
+                                                        "value":  "tenant-gamma"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p4",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "fc5b25586eebee7b",
+                                       "operationName":  "stage.plan",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "37c0bef511c7026e"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975772779067,
+                                       "duration":  568508,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "task.id",
+                                                        "type":  "string",
+                                                        "value":  "4242bb7f-094c-4dd2-afff-65890d12b04c"
+                                                    },
+                                                    {
+                                                        "key":  "tenant.id",
+                                                        "type":  "string",
+                                                        "value":  "tenant-gamma"
+                                                    },
+                                                    {
+                                                        "key":  "task.priority",
+                                                        "type":  "string",
+                                                        "value":  "urgent"
+                                                    },
+                                                    {
+                                                        "key":  "pipeline.stage",
+                                                        "type":  "string",
+                                                        "value":  "plan"
+                                                    },
+                                                    {
+                                                        "key":  "gen_ai.usage.input_tokens",
+                                                        "type":  "int64",
+                                                        "value":  20
+                                                    },
+                                                    {
+                                                        "key":  "gen_ai.usage.output_tokens",
+                                                        "type":  "int64",
+                                                        "value":  97
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p5",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "128f6869d4086d39",
+                                       "operationName":  "POST",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "5ec2b13572e619aa"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975772779494,
+                                       "duration":  567173,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "http.method",
+                                                        "type":  "string",
+                                                        "value":  "POST"
+                                                    },
+                                                    {
+                                                        "key":  "http.url",
+                                                        "type":  "string",
+                                                        "value":  "http://mock-llm:8081/v1/inference"
+                                                    },
+                                                    {
+                                                        "key":  "http.status_code",
+                                                        "type":  "int64",
+                                                        "value":  200
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "client"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p6",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "c8c581aa71e74e53",
+                                       "operationName":  "stage.summarize",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "37c0bef511c7026e"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975773748600,
+                                       "duration":  434591,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "task.id",
+                                                        "type":  "string",
+                                                        "value":  "4242bb7f-094c-4dd2-afff-65890d12b04c"
+                                                    },
+                                                    {
+                                                        "key":  "tenant.id",
+                                                        "type":  "string",
+                                                        "value":  "tenant-gamma"
+                                                    },
+                                                    {
+                                                        "key":  "task.priority",
+                                                        "type":  "string",
+                                                        "value":  "urgent"
+                                                    },
+                                                    {
+                                                        "key":  "pipeline.stage",
+                                                        "type":  "string",
+                                                        "value":  "summarize"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p5",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "0db920ab5712bcf5",
+                                       "operationName":  "POST",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "d79b5aaa7b507850"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975773749005,
+                                       "duration":  434098,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "http.method",
+                                                        "type":  "string",
+                                                        "value":  "POST"
+                                                    },
+                                                    {
+                                                        "key":  "http.url",
+                                                        "type":  "string",
+                                                        "value":  "http://mock-llm:8081/v1/inference"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "client"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p6",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "fa2c6ac356a0a0a4",
+                                       "operationName":  "POST /v1/inference",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "128f6869d4086d39"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975772780450,
+                                       "duration":  565601,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "http.scheme",
+                                                        "type":  "string",
+                                                        "value":  "http"
+                                                    },
+                                                    {
+                                                        "key":  "http.host",
+                                                        "type":  "string",
+                                                        "value":  "172.18.0.4:8081"
+                                                    },
+                                                    {
+                                                        "key":  "net.host.port",
+                                                        "type":  "int64",
+                                                        "value":  8081
+                                                    },
+                                                    {
+                                                        "key":  "http.flavor",
+                                                        "type":  "string",
+                                                        "value":  "1.1"
+                                                    },
+                                                    {
+                                                        "key":  "http.target",
+                                                        "type":  "string",
+                                                        "value":  "/v1/inference"
+                                                    },
+                                                    {
+                                                        "key":  "http.url",
+                                                        "type":  "string",
+                                                        "value":  "http://172.18.0.4:8081/v1/inference"
+                                                    },
+                                                    {
+                                                        "key":  "http.method",
+                                                        "type":  "string",
+                                                        "value":  "POST"
+                                                    },
+                                                    {
+                                                        "key":  "http.server_name",
+                                                        "type":  "string",
+                                                        "value":  "mock-llm:8081"
+                                                    },
+                                                    {
+                                                        "key":  "http.user_agent",
+                                                        "type":  "string",
+                                                        "value":  "python-httpx/0.27.0"
+                                                    },
+                                                    {
+                                                        "key":  "net.peer.ip",
+                                                        "type":  "string",
+                                                        "value":  "172.18.0.5"
+                                                    },
+                                                    {
+                                                        "key":  "net.peer.port",
+                                                        "type":  "int64",
+                                                        "value":  57064
+                                                    },
+                                                    {
+                                                        "key":  "http.route",
+                                                        "type":  "string",
+                                                        "value":  "/v1/inference"
+                                                    },
+                                                    {
+                                                        "key":  "http.status_code",
+                                                        "type":  "int64",
+                                                        "value":  200
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "server"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p2",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "fd739fd9e2fd743b",
+                                       "operationName":  "POST /v1/inference http receive",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "79ff46192b1d9e54"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975773750003,
+                                       "duration":  10,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "asgi.event.type",
+                                                        "type":  "string",
+                                                        "value":  "http.request"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p2",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "37c0bef511c7026e",
+                                       "operationName":  "run_task",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "8a1f3c90d51f60c0"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975772779037,
+                                       "duration":  1404170,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "task.id",
+                                                        "type":  "string",
+                                                        "value":  "4242bb7f-094c-4dd2-afff-65890d12b04c"
+                                                    },
+                                                    {
+                                                        "key":  "tenant.id",
+                                                        "type":  "string",
+                                                        "value":  "tenant-gamma"
+                                                    },
+                                                    {
+                                                        "key":  "task.priority",
+                                                        "type":  "string",
+                                                        "value":  "urgent"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p3",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "479869e3c44d3fdb",
+                                       "operationName":  "POST /tasks http send",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "8a1f3c90d51f60c0"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975774184359,
+                                       "duration":  55,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "asgi.event.type",
+                                                        "type":  "string",
+                                                        "value":  "http.response.body"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p1",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "ad75c77fe49e88e7",
+                                       "operationName":  "stage.tool_execution",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "37c0bef511c7026e"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975773347650,
+                                       "duration":  400888,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "task.id",
+                                                        "type":  "string",
+                                                        "value":  "4242bb7f-094c-4dd2-afff-65890d12b04c"
+                                                    },
+                                                    {
+                                                        "key":  "tenant.id",
+                                                        "type":  "string",
+                                                        "value":  "tenant-gamma"
+                                                    },
+                                                    {
+                                                        "key":  "pipeline.stage",
+                                                        "type":  "string",
+                                                        "value":  "tool_execution"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p5",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "29708d7776367bba",
+                                       "operationName":  "POST /tasks http send",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "8a1f3c90d51f60c0"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975774183965,
+                                       "duration":  278,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "asgi.event.type",
+                                                        "type":  "string",
+                                                        "value":  "http.response.start"
+                                                    },
+                                                    {
+                                                        "key":  "http.status_code",
+                                                        "type":  "int64",
+                                                        "value":  200
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p1",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "e92fbf578ca4a88c",
+                                       "operationName":  "tool.search",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "ad75c77fe49e88e7"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975773347922,
+                                       "duration":  213315,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "tool.name",
+                                                        "type":  "string",
+                                                        "value":  "search"
+                                                    },
+                                                    {
+                                                        "key":  "tool.args_keys",
+                                                        "type":  "string",
+                                                        "value":  "query"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p7",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "8c7ea21cbd8cea3b",
+                                       "operationName":  "mock_llm.inference",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "fa2c6ac356a0a0a4"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975772780896,
+                                       "duration":  564645,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "gen_ai.prompt.length",
+                                                        "type":  "int64",
+                                                        "value":  85
+                                                    },
+                                                    {
+                                                        "key":  "llm.fault_branch",
+                                                        "type":  "string",
+                                                        "value":  "ok"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p8",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "58e4aad2491e7871",
+                                       "operationName":  "tool.database_lookup",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "ad75c77fe49e88e7"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975773561314,
+                                       "duration":  140120,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "tool.name",
+                                                        "type":  "string",
+                                                        "value":  "database_lookup"
+                                                    },
+                                                    {
+                                                        "key":  "tool.args_keys",
+                                                        "type":  "string",
+                                                        "value":  "key"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p7",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "882af39be33a26bd",
+                                       "operationName":  "tool.calculator",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "ad75c77fe49e88e7"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975773701581,
+                                       "duration":  46846,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "tool.name",
+                                                        "type":  "string",
+                                                        "value":  "calculator"
+                                                    },
+                                                    {
+                                                        "key":  "tool.args_keys",
+                                                        "type":  "string",
+                                                        "value":  "expression"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p7",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "8a1f3c90d51f60c0",
+                                       "operationName":  "POST /tasks",
+                                       "references":  [
+
+                                                      ],
+                                       "startTime":  1784975744184384,
+                                       "duration":  30000044,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "http.scheme",
+                                                        "type":  "string",
+                                                        "value":  "http"
+                                                    },
+                                                    {
+                                                        "key":  "http.host",
+                                                        "type":  "string",
+                                                        "value":  "172.18.0.5:8080"
+                                                    },
+                                                    {
+                                                        "key":  "net.host.port",
+                                                        "type":  "int64",
+                                                        "value":  8080
+                                                    },
+                                                    {
+                                                        "key":  "http.flavor",
+                                                        "type":  "string",
+                                                        "value":  "1.1"
+                                                    },
+                                                    {
+                                                        "key":  "http.target",
+                                                        "type":  "string",
+                                                        "value":  "/tasks"
+                                                    },
+                                                    {
+                                                        "key":  "http.url",
+                                                        "type":  "string",
+                                                        "value":  "http://172.18.0.5:8080/tasks"
+                                                    },
+                                                    {
+                                                        "key":  "http.method",
+                                                        "type":  "string",
+                                                        "value":  "POST"
+                                                    },
+                                                    {
+                                                        "key":  "http.server_name",
+                                                        "type":  "string",
+                                                        "value":  "localhost:8080"
+                                                    },
+                                                    {
+                                                        "key":  "http.user_agent",
+                                                        "type":  "string",
+                                                        "value":  "python-httpx/0.28.1"
+                                                    },
+                                                    {
+                                                        "key":  "net.peer.ip",
+                                                        "type":  "string",
+                                                        "value":  "172.18.0.1"
+                                                    },
+                                                    {
+                                                        "key":  "net.peer.port",
+                                                        "type":  "int64",
+                                                        "value":  46030
+                                                    },
+                                                    {
+                                                        "key":  "http.route",
+                                                        "type":  "string",
+                                                        "value":  "/tasks"
+                                                    },
+                                                    {
+                                                        "key":  "task.id",
+                                                        "type":  "string",
+                                                        "value":  "4242bb7f-094c-4dd2-afff-65890d12b04c"
+                                                    },
+                                                    {
+                                                        "key":  "tenant.id",
+                                                        "type":  "string",
+                                                        "value":  "tenant-gamma"
+                                                    },
+                                                    {
+                                                        "key":  "task.priority",
+                                                        "type":  "string",
+                                                        "value":  "urgent"
+                                                    },
+                                                    {
+                                                        "key":  "http.status_code",
+                                                        "type":  "int64",
+                                                        "value":  200
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "server"
+                                                    },
+                                                    {
+                                                        "key":  "otel.status_code",
+                                                        "type":  "string",
+                                                        "value":  "ERROR"
+                                                    },
+                                                    {
+                                                        "key":  "error",
+                                                        "type":  "bool",
+                                                        "value":  true
+                                                    },
+                                                    {
+                                                        "key":  "otel.status_description",
+                                                        "type":  "string",
+                                                        "value":  "timeout"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p1",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "1dcd93fffee7b995",
+                                       "operationName":  "mock_llm.inference",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "79ff46192b1d9e54"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975773750158,
+                                       "duration":  877177,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "gen_ai.prompt.length",
+                                                        "type":  "int64",
+                                                        "value":  348
+                                                    },
+                                                    {
+                                                        "key":  "llm.fault_branch",
+                                                        "type":  "string",
+                                                        "value":  "ok"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p8",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "f65ab1983fb85cf1",
+                                       "operationName":  "POST /v1/inference http send",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "79ff46192b1d9e54"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975774627521,
+                                       "duration":  44,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "asgi.event.type",
+                                                        "type":  "string",
+                                                        "value":  "http.response.start"
+                                                    },
+                                                    {
+                                                        "key":  "http.status_code",
+                                                        "type":  "int64",
+                                                        "value":  200
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p2",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "b850237f24ad1391",
+                                       "operationName":  "POST /v1/inference http send",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "79ff46192b1d9e54"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975774627588,
+                                       "duration":  7,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "asgi.event.type",
+                                                        "type":  "string",
+                                                        "value":  "http.response.body"
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "internal"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p2",
+                                       "warnings":  null
+                                   },
+                                   {
+                                       "traceID":  "817f2297be773c585284040f8d919457",
+                                       "spanID":  "79ff46192b1d9e54",
+                                       "operationName":  "POST /v1/inference",
+                                       "references":  [
+                                                          {
+                                                              "refType":  "CHILD_OF",
+                                                              "traceID":  "817f2297be773c585284040f8d919457",
+                                                              "spanID":  "0db920ab5712bcf5"
+                                                          }
+                                                      ],
+                                       "startTime":  1784975773749889,
+                                       "duration":  877709,
+                                       "tags":  [
+                                                    {
+                                                        "key":  "http.scheme",
+                                                        "type":  "string",
+                                                        "value":  "http"
+                                                    },
+                                                    {
+                                                        "key":  "http.host",
+                                                        "type":  "string",
+                                                        "value":  "172.18.0.4:8081"
+                                                    },
+                                                    {
+                                                        "key":  "net.host.port",
+                                                        "type":  "int64",
+                                                        "value":  8081
+                                                    },
+                                                    {
+                                                        "key":  "http.flavor",
+                                                        "type":  "string",
+                                                        "value":  "1.1"
+                                                    },
+                                                    {
+                                                        "key":  "http.target",
+                                                        "type":  "string",
+                                                        "value":  "/v1/inference"
+                                                    },
+                                                    {
+                                                        "key":  "http.url",
+                                                        "type":  "string",
+                                                        "value":  "http://172.18.0.4:8081/v1/inference"
+                                                    },
+                                                    {
+                                                        "key":  "http.method",
+                                                        "type":  "string",
+                                                        "value":  "POST"
+                                                    },
+                                                    {
+                                                        "key":  "http.server_name",
+                                                        "type":  "string",
+                                                        "value":  "mock-llm:8081"
+                                                    },
+                                                    {
+                                                        "key":  "http.user_agent",
+                                                        "type":  "string",
+                                                        "value":  "python-httpx/0.27.0"
+                                                    },
+                                                    {
+                                                        "key":  "net.peer.ip",
+                                                        "type":  "string",
+                                                        "value":  "172.18.0.5"
+                                                    },
+                                                    {
+                                                        "key":  "net.peer.port",
+                                                        "type":  "int64",
+                                                        "value":  57064
+                                                    },
+                                                    {
+                                                        "key":  "http.route",
+                                                        "type":  "string",
+                                                        "value":  "/v1/inference"
+                                                    },
+                                                    {
+                                                        "key":  "http.status_code",
+                                                        "type":  "int64",
+                                                        "value":  200
+                                                    },
+                                                    {
+                                                        "key":  "span.kind",
+                                                        "type":  "string",
+                                                        "value":  "server"
+                                                    },
+                                                    {
+                                                        "key":  "internal.span.format",
+                                                        "type":  "string",
+                                                        "value":  "otlp"
+                                                    }
+                                                ],
+                                       "logs":  [
+
+                                                ],
+                                       "processID":  "p2",
+                                       "warnings":  null
+                                   }
+                               ],
+                     "processes":  {
+                                       "p1":  {
+                                                  "serviceName":  "agent-service",
+                                                  "tags":  [
+                                                               {
+                                                                   "key":  "deployment.environment",
+                                                                   "type":  "string",
+                                                                   "value":  "local"
+                                                               },
+                                                               {
+                                                                   "key":  "otel.library.name",
+                                                                   "type":  "string",
+                                                                   "value":  "opentelemetry.instrumentation.fastapi"
+                                                               },
+                                                               {
+                                                                   "key":  "otel.library.version",
+                                                                   "type":  "string",
+                                                                   "value":  "0.48b0"
+                                                               },
+                                                               {
+                                                                   "key":  "service.instance.id",
+                                                                   "type":  "string",
+                                                                   "value":  "e362c3d39799-bb9716b0"
+                                                               },
+                                                               {
+                                                                   "key":  "service.version",
+                                                                   "type":  "string",
+                                                                   "value":  "0.1.0"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.language",
+                                                                   "type":  "string",
+                                                                   "value":  "python"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.name",
+                                                                   "type":  "string",
+                                                                   "value":  "opentelemetry"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.version",
+                                                                   "type":  "string",
+                                                                   "value":  "1.27.0"
+                                                               }
+                                                           ]
+                                              },
+                                       "p2":  {
+                                                  "serviceName":  "mock-llm",
+                                                  "tags":  [
+                                                               {
+                                                                   "key":  "deployment.environment",
+                                                                   "type":  "string",
+                                                                   "value":  "local"
+                                                               },
+                                                               {
+                                                                   "key":  "otel.library.name",
+                                                                   "type":  "string",
+                                                                   "value":  "opentelemetry.instrumentation.fastapi"
+                                                               },
+                                                               {
+                                                                   "key":  "otel.library.version",
+                                                                   "type":  "string",
+                                                                   "value":  "0.48b0"
+                                                               },
+                                                               {
+                                                                   "key":  "service.instance.id",
+                                                                   "type":  "string",
+                                                                   "value":  "90ec0f92766a-59bf82d5"
+                                                               },
+                                                               {
+                                                                   "key":  "service.version",
+                                                                   "type":  "string",
+                                                                   "value":  "0.1.0"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.language",
+                                                                   "type":  "string",
+                                                                   "value":  "python"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.name",
+                                                                   "type":  "string",
+                                                                   "value":  "opentelemetry"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.version",
+                                                                   "type":  "string",
+                                                                   "value":  "1.27.0"
+                                                               }
+                                                           ]
+                                              },
+                                       "p3":  {
+                                                  "serviceName":  "agent-service",
+                                                  "tags":  [
+                                                               {
+                                                                   "key":  "deployment.environment",
+                                                                   "type":  "string",
+                                                                   "value":  "local"
+                                                               },
+                                                               {
+                                                                   "key":  "otel.library.name",
+                                                                   "type":  "string",
+                                                                   "value":  "src.main"
+                                                               },
+                                                               {
+                                                                   "key":  "service.instance.id",
+                                                                   "type":  "string",
+                                                                   "value":  "e362c3d39799-bb9716b0"
+                                                               },
+                                                               {
+                                                                   "key":  "service.version",
+                                                                   "type":  "string",
+                                                                   "value":  "0.1.0"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.language",
+                                                                   "type":  "string",
+                                                                   "value":  "python"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.name",
+                                                                   "type":  "string",
+                                                                   "value":  "opentelemetry"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.version",
+                                                                   "type":  "string",
+                                                                   "value":  "1.27.0"
+                                                               }
+                                                           ]
+                                              },
+                                       "p4":  {
+                                                  "serviceName":  "agent-service",
+                                                  "tags":  [
+                                                               {
+                                                                   "key":  "deployment.environment",
+                                                                   "type":  "string",
+                                                                   "value":  "local"
+                                                               },
+                                                               {
+                                                                   "key":  "otel.library.name",
+                                                                   "type":  "string",
+                                                                   "value":  "src.llm_client"
+                                                               },
+                                                               {
+                                                                   "key":  "service.instance.id",
+                                                                   "type":  "string",
+                                                                   "value":  "e362c3d39799-bb9716b0"
+                                                               },
+                                                               {
+                                                                   "key":  "service.version",
+                                                                   "type":  "string",
+                                                                   "value":  "0.1.0"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.language",
+                                                                   "type":  "string",
+                                                                   "value":  "python"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.name",
+                                                                   "type":  "string",
+                                                                   "value":  "opentelemetry"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.version",
+                                                                   "type":  "string",
+                                                                   "value":  "1.27.0"
+                                                               }
+                                                           ]
+                                              },
+                                       "p5":  {
+                                                  "serviceName":  "agent-service",
+                                                  "tags":  [
+                                                               {
+                                                                   "key":  "deployment.environment",
+                                                                   "type":  "string",
+                                                                   "value":  "local"
+                                                               },
+                                                               {
+                                                                   "key":  "otel.library.name",
+                                                                   "type":  "string",
+                                                                   "value":  "src.orchestrator"
+                                                               },
+                                                               {
+                                                                   "key":  "service.instance.id",
+                                                                   "type":  "string",
+                                                                   "value":  "e362c3d39799-bb9716b0"
+                                                               },
+                                                               {
+                                                                   "key":  "service.version",
+                                                                   "type":  "string",
+                                                                   "value":  "0.1.0"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.language",
+                                                                   "type":  "string",
+                                                                   "value":  "python"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.name",
+                                                                   "type":  "string",
+                                                                   "value":  "opentelemetry"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.version",
+                                                                   "type":  "string",
+                                                                   "value":  "1.27.0"
+                                                               }
+                                                           ]
+                                              },
+                                       "p6":  {
+                                                  "serviceName":  "agent-service",
+                                                  "tags":  [
+                                                               {
+                                                                   "key":  "deployment.environment",
+                                                                   "type":  "string",
+                                                                   "value":  "local"
+                                                               },
+                                                               {
+                                                                   "key":  "otel.library.name",
+                                                                   "type":  "string",
+                                                                   "value":  "opentelemetry.instrumentation.httpx"
+                                                               },
+                                                               {
+                                                                   "key":  "otel.library.version",
+                                                                   "type":  "string",
+                                                                   "value":  "0.48b0"
+                                                               },
+                                                               {
+                                                                   "key":  "service.instance.id",
+                                                                   "type":  "string",
+                                                                   "value":  "e362c3d39799-bb9716b0"
+                                                               },
+                                                               {
+                                                                   "key":  "service.version",
+                                                                   "type":  "string",
+                                                                   "value":  "0.1.0"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.language",
+                                                                   "type":  "string",
+                                                                   "value":  "python"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.name",
+                                                                   "type":  "string",
+                                                                   "value":  "opentelemetry"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.version",
+                                                                   "type":  "string",
+                                                                   "value":  "1.27.0"
+                                                               }
+                                                           ]
+                                              },
+                                       "p7":  {
+                                                  "serviceName":  "agent-service",
+                                                  "tags":  [
+                                                               {
+                                                                   "key":  "deployment.environment",
+                                                                   "type":  "string",
+                                                                   "value":  "local"
+                                                               },
+                                                               {
+                                                                   "key":  "otel.library.name",
+                                                                   "type":  "string",
+                                                                   "value":  "src.tool_executor"
+                                                               },
+                                                               {
+                                                                   "key":  "service.instance.id",
+                                                                   "type":  "string",
+                                                                   "value":  "e362c3d39799-bb9716b0"
+                                                               },
+                                                               {
+                                                                   "key":  "service.version",
+                                                                   "type":  "string",
+                                                                   "value":  "0.1.0"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.language",
+                                                                   "type":  "string",
+                                                                   "value":  "python"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.name",
+                                                                   "type":  "string",
+                                                                   "value":  "opentelemetry"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.version",
+                                                                   "type":  "string",
+                                                                   "value":  "1.27.0"
+                                                               }
+                                                           ]
+                                              },
+                                       "p8":  {
+                                                  "serviceName":  "mock-llm",
+                                                  "tags":  [
+                                                               {
+                                                                   "key":  "deployment.environment",
+                                                                   "type":  "string",
+                                                                   "value":  "local"
+                                                               },
+                                                               {
+                                                                   "key":  "otel.library.name",
+                                                                   "type":  "string",
+                                                                   "value":  "src.mock_llm_server"
+                                                               },
+                                                               {
+                                                                   "key":  "service.instance.id",
+                                                                   "type":  "string",
+                                                                   "value":  "90ec0f92766a-59bf82d5"
+                                                               },
+                                                               {
+                                                                   "key":  "service.version",
+                                                                   "type":  "string",
+                                                                   "value":  "0.1.0"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.language",
+                                                                   "type":  "string",
+                                                                   "value":  "python"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.name",
+                                                                   "type":  "string",
+                                                                   "value":  "opentelemetry"
+                                                               },
+                                                               {
+                                                                   "key":  "telemetry.sdk.version",
+                                                                   "type":  "string",
+                                                                   "value":  "1.27.0"
+                                                               }
+                                                           ]
+                                              }
+                                   },
+                     "warnings":  null
+                 }
+             ],
+    "total":  0,
+    "limit":  0,
+    "offset":  0,
+    "errors":  null
+}

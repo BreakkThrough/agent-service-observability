@@ -1,0 +1,170 @@
+﻿[
+    {
+        "operation":  "POST /tasks",
+        "start_ms":  0,
+        "dur_ms":  2200.28,
+        "status":  "OK",
+        "stage":  null,
+        "desc":  null
+    },
+    {
+        "operation":  "POST /tasks http receive",
+        "start_ms":  0.2,
+        "dur_ms":  0.02,
+        "status":  "OK",
+        "stage":  null,
+        "desc":  null
+    },
+    {
+        "operation":  "queue_wait",
+        "start_ms":  2.02,
+        "dur_ms":  0.22,
+        "status":  "OK",
+        "stage":  "queue_wait",
+        "desc":  null
+    },
+    {
+        "operation":  "run_task",
+        "start_ms":  2.3,
+        "dur_ms":  2197.08,
+        "status":  "OK",
+        "stage":  null,
+        "desc":  null
+    },
+    {
+        "operation":  "stage.plan",
+        "start_ms":  2.35,
+        "dur_ms":  25.16,
+        "status":  "OK",
+        "stage":  "plan",
+        "desc":  null
+    },
+    {
+        "operation":  "llm_call",
+        "start_ms":  10.49,
+        "dur_ms":  16.8,
+        "status":  "OK",
+        "stage":  "plan",
+        "desc":  null
+    },
+    {
+        "operation":  "POST",
+        "start_ms":  10.99,
+        "dur_ms":  15.59,
+        "status":  "OK",
+        "stage":  null,
+        "desc":  null
+    },
+    {
+        "operation":  "stage.tool_execution",
+        "start_ms":  27.56,
+        "dur_ms":  415.53,
+        "status":  "OK",
+        "stage":  "tool_execution",
+        "desc":  null
+    },
+    {
+        "operation":  "tool.search",
+        "start_ms":  27.74,
+        "dur_ms":  341.61,
+        "status":  "OK",
+        "stage":  null,
+        "desc":  null
+    },
+    {
+        "operation":  "tool.database_lookup",
+        "start_ms":  369.42,
+        "dur_ms":  51.91,
+        "status":  "OK",
+        "stage":  null,
+        "desc":  null
+    },
+    {
+        "operation":  "tool.calculator",
+        "start_ms":  421.4,
+        "dur_ms":  21.55,
+        "status":  "OK",
+        "stage":  null,
+        "desc":  null
+    },
+    {
+        "operation":  "stage.summarize",
+        "start_ms":  443.16,
+        "dur_ms":  1752.6,
+        "status":  "ERROR",
+        "stage":  "summarize",
+        "desc":  "LLM returned 500"
+    },
+    {
+        "operation":  "llm_call",
+        "start_ms":  443.29,
+        "dur_ms":  1752.33,
+        "status":  "ERROR",
+        "stage":  "summarize",
+        "desc":  "LLM returned 500"
+    },
+    {
+        "operation":  "POST",
+        "start_ms":  443.63,
+        "dur_ms":  3.2,
+        "status":  "ERROR",
+        "stage":  null,
+        "desc":  null
+    },
+    {
+        "operation":  "POST",
+        "start_ms":  1032.08,
+        "dur_ms":  3.14,
+        "status":  "ERROR",
+        "stage":  null,
+        "desc":  null
+    },
+    {
+        "operation":  "POST",
+        "start_ms":  2191.15,
+        "dur_ms":  3.79,
+        "status":  "ERROR",
+        "stage":  null,
+        "desc":  null
+    },
+    {
+        "operation":  "stage.validation",
+        "start_ms":  2195.8,
+        "dur_ms":  3.53,
+        "status":  "OK",
+        "stage":  "validation",
+        "desc":  null
+    },
+    {
+        "operation":  "llm_call",
+        "start_ms":  2195.93,
+        "dur_ms":  3.14,
+        "status":  "OK",
+        "stage":  "validation",
+        "desc":  null
+    },
+    {
+        "operation":  "POST",
+        "start_ms":  2196.2,
+        "dur_ms":  2.4,
+        "status":  "OK",
+        "stage":  null,
+        "desc":  null
+    },
+    {
+        "operation":  "POST /tasks http send",
+        "start_ms":  2199.88,
+        "dur_ms":  0.32,
+        "status":  "OK",
+        "stage":  null,
+        "desc":  null
+    },
+    {
+        "operation":  "POST /tasks http send",
+        "start_ms":  2200.25,
+        "dur_ms":  0.02,
+        "status":  "OK",
+        "stage":  null,
+        "desc":  null
+    }
+]
