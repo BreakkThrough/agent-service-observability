@@ -193,7 +193,7 @@ async def _guarded_execute(task_id: str, body: CreateTaskBody) -> TaskResult:
     """
     metrics = get_metrics()
     lock = _tenant_locks.setdefault(body.tenant_id, asyncio.Lock())
-    queue_labels = {
+    queue_labels: dict[str, str] = {
         MetricLabel.TENANT_ID: body.tenant_id,
         MetricLabel.PRIORITY: body.priority.value,
     }

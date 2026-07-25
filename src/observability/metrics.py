@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from typing import Any, Protocol
+from typing import Any, Protocol, cast
 
 from opentelemetry import metrics
 from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import OTLPMetricExporter
@@ -203,7 +203,9 @@ def setup_metrics(
 
         # Lean config — avoid high-cardinality per-device disk/network labels
         SystemMetricsInstrumentor(
-            config={
+            config=cast(
+                dict[str, list[str]],
+                {
                 "process.runtime.memory": ["rss", "vms"],
                 "process.runtime.cpu.time": ["user", "system"],
                 "process.runtime.gc_count": None,
@@ -211,7 +213,8 @@ def setup_metrics(
                 "process.runtime.cpu.utilization": None,
                 "system.cpu.utilization": ["idle", "user", "system"],
                 "system.memory.utilization": ["used", "free"],
-            }
+                },
+            )
         ).instrument()
     except Exception:
         # System metrics are best-effort; never block service startup.
