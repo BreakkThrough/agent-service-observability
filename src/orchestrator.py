@@ -4,7 +4,7 @@ Coordinates the multi-step agent workflow:
   1. Plan — ask the LLM to create an execution plan
   2. Execute — run the required tools
   3. Summarise — ask the LLM to synthesise a final answer
-  4. Validate — quality gate before returning to the tenant
+  4. Validate — quality gate (async, non-blocking for the HTTP response)
 """
 
 from __future__ import annotations
@@ -12,9 +12,12 @@ from __future__ import annotations
 import logging
 import time
 import traceback
+from typing import Any
 
+from opentelemetry import context as otel_context
 from opentelemetry.trace import Status, StatusCode
 
+from src.background_tasks import run_with_validation_limit, track_background_task
 from src.config import LLM_SERVER_URL
 from src.llm_client import call_llm
 from src.models import Priority, TaskResult, TaskStatus
@@ -22,6 +25,7 @@ from src.observability import (
     MetricLabel,
     PipelineStage,
     RequestContext,
+    RequestContextSnapshot,
     SpanAttr,
     get_metrics,
     get_tracer,
@@ -107,45 +111,33 @@ async def run_task(
         total_prompt_tokens += summary.get("prompt_tokens", 0)
         total_completion_tokens += summary.get("completion_tokens", 0)
 
-        if summary.get("error") and summary.get("text") is None:
+        if summary.get("error") or not (summary.get("text") or "").strip():
             return _failed(
-                task_id, tenant_id, priority, summary["error"],
-                total_prompt_tokens, total_completion_tokens, created,
+                task_id,
+                tenant_id,
+                priority,
+                summary.get("error") or "Summarize produced no text",
+                total_prompt_tokens,
+                total_completion_tokens,
+                created,
             )
 
-        # ── Step 4: Quality validation ─────────────────────
-        validation = await _stage_llm_call(
-            stage=PipelineStage.VALIDATION,
-            prompt=(
-                f"Rate the quality of this response (1-10) and flag "
-                f"any factual errors or compliance issues:\n\n"
-                f"{summary.get('text', '')}"
-            ),
-            max_tokens=128,
+        # ── Step 4: Quality validation (deferred) ────────────
+        _schedule_validation(
             task_id=task_id,
             tenant_id=tenant_id,
             priority=priority,
-        )
-        total_prompt_tokens += validation.get("prompt_tokens", 0)
-        total_completion_tokens += validation.get("completion_tokens", 0)
-
-        _execution_log.append(
-            {
-                "task_id": task_id,
-                "tenant_id": tenant_id,
-                "description": description,
-                "plan_prompt": f"Plan the following task: {description}",
-                "plan_response": plan,
-                "tool_results": tool_results,
-                "summary_prompt": summary_prompt,
-                "summary_response": summary,
-                "quality_score": validation.get("text", ""),
-                "token_usage": {
-                    "prompt": total_prompt_tokens,
-                    "completion": total_completion_tokens,
-                },
-                "completed_at": time.time(),
-            }
+            description=description,
+            plan=plan,
+            tool_results=tool_results,
+            summary_prompt=summary_prompt,
+            summary=summary,
+            summary_text=summary.get("text", ""),
+            prompt_tokens_so_far=total_prompt_tokens,
+            completion_tokens_so_far=total_completion_tokens,
+            created=created,
+            parent_context=otel_context.get_current(),
+            ctx_snapshot=RequestContext.get(),
         )
 
         metrics.llm_tokens.add(
@@ -190,6 +182,125 @@ async def run_task(
             task_id, tenant_id, priority, error_detail,
             total_prompt_tokens, total_completion_tokens, created,
         )
+
+
+def _schedule_validation(
+    *,
+    task_id: str,
+    tenant_id: str,
+    priority: Priority,
+    description: str,
+    plan: dict[str, Any],
+    tool_results: list,
+    summary_prompt: str,
+    summary: dict[str, Any],
+    summary_text: str,
+    prompt_tokens_so_far: int,
+    completion_tokens_so_far: int,
+    created: float,
+    parent_context,
+    ctx_snapshot: RequestContextSnapshot,
+) -> None:
+    async def _run() -> None:
+        await run_with_validation_limit(
+            _deferred_validation(
+                task_id=task_id,
+                tenant_id=tenant_id,
+                priority=priority,
+                description=description,
+                plan=plan,
+                tool_results=tool_results,
+                summary_prompt=summary_prompt,
+                summary=summary,
+                summary_text=summary_text,
+                prompt_tokens_so_far=prompt_tokens_so_far,
+                completion_tokens_so_far=completion_tokens_so_far,
+                created=created,
+                parent_context=parent_context,
+                ctx_snapshot=ctx_snapshot,
+            )
+        )
+
+    track_background_task(_run())
+
+
+async def _deferred_validation(
+    *,
+    task_id: str,
+    tenant_id: str,
+    priority: Priority,
+    description: str,
+    plan: dict[str, Any],
+    tool_results: list,
+    summary_prompt: str,
+    summary: dict[str, Any],
+    summary_text: str,
+    prompt_tokens_so_far: int,
+    completion_tokens_so_far: int,
+    created: float,
+    parent_context,
+    ctx_snapshot: RequestContextSnapshot,
+) -> None:
+    token = otel_context.attach(parent_context)
+    try:
+        with RequestContext.bind(
+            task_id=ctx_snapshot.task_id or task_id,
+            tenant_id=ctx_snapshot.tenant_id or tenant_id,
+            priority=ctx_snapshot.priority or priority.value,
+        ):
+            validation = await _stage_llm_call(
+                stage=PipelineStage.VALIDATION,
+                prompt=(
+                    f"Rate the quality of this response (1-10) and flag "
+                    f"any factual errors or compliance issues:\n\n"
+                    f"{summary_text}"
+                ),
+                max_tokens=128,
+                task_id=task_id,
+                tenant_id=tenant_id,
+                priority=priority,
+            )
+            metrics = get_metrics()
+            val_in = int(validation.get("prompt_tokens", 0) or 0)
+            val_out = int(validation.get("completion_tokens", 0) or 0)
+            if val_in:
+                metrics.llm_tokens.add(
+                    val_in,
+                    {
+                        MetricLabel.TENANT_ID: tenant_id,
+                        MetricLabel.TOKEN_TYPE: "input",
+                    },
+                )
+            if val_out:
+                metrics.llm_tokens.add(
+                    val_out,
+                    {
+                        MetricLabel.TENANT_ID: tenant_id,
+                        MetricLabel.TOKEN_TYPE: "output",
+                    },
+                )
+            total_prompt = prompt_tokens_so_far + val_in
+            total_completion = completion_tokens_so_far + val_out
+            _execution_log.append(
+                {
+                    "task_id": task_id,
+                    "tenant_id": tenant_id,
+                    "description": description,
+                    "plan_prompt": f"Plan the following task: {description}",
+                    "plan_response": plan,
+                    "tool_results": tool_results,
+                    "summary_prompt": summary_prompt,
+                    "summary_response": summary,
+                    "quality_score": validation.get("text", ""),
+                    "token_usage": {
+                        "prompt": total_prompt,
+                        "completion": total_completion,
+                    },
+                    "completed_at": time.time(),
+                }
+            )
+    finally:
+        otel_context.detach(token)
 
 
 async def _stage_llm_call(

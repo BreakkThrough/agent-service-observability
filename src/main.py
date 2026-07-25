@@ -14,11 +14,17 @@ from contextlib import asynccontextmanager
 from typing import Optional
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import JSONResponse
 from opentelemetry import trace
 from opentelemetry.trace import Status, StatusCode
 from pydantic import BaseModel, Field
 
-from src.config import MAX_CONCURRENT_TASKS, TASK_TIMEOUT_SECONDS
+from src.background_tasks import shutdown_background_tasks
+from src.config import (
+    MAX_CONCURRENT_TASKS,
+    QUEUE_WAIT_TIMEOUT_SECONDS,
+    TASK_TIMEOUT_SECONDS,
+)
 from src.models import Priority, TaskResult, TaskStatus
 from src.observability import (
     MetricLabel,
@@ -35,6 +41,8 @@ from src.orchestrator import run_task
 logger = logging.getLogger(__name__)
 tracer = get_tracer(__name__)
 
+CAPACITY_ERROR = "Service at capacity, retry later"
+
 # Task storage
 task_store: dict[str, TaskResult] = {}
 
@@ -44,16 +52,13 @@ _response_cache: dict[str, dict] = {}
 # Limit concurrent task executions to protect downstream LLM service
 _task_semaphore = asyncio.Semaphore(MAX_CONCURRENT_TASKS)
 
-# Ensure tasks for the same tenant execute in submission order
-# to prevent race conditions on downstream tenant state
-_tenant_locks: dict[str, asyncio.Lock] = {}
-
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
     # Providers + FastAPI instrumentation are wired at import time
     # (middleware cannot be added after the app has started).
     yield
+    await shutdown_background_tasks()
     shutdown_observability()
 
 
@@ -158,23 +163,7 @@ async def create_task(body: CreateTaskBody):
             priority=body.priority,
         )
 
-        try:
-            result = await asyncio.wait_for(
-                _guarded_execute(task_id, body),
-                timeout=TASK_TIMEOUT_SECONDS,
-            )
-        except asyncio.TimeoutError:
-            result = TaskResult(
-                task_id=task_id,
-                status=TaskStatus.FAILED,
-                tenant_id=body.tenant_id,
-                priority=body.priority,
-                error="Task execution exceeded time limit",
-                token_usage={"prompt_tokens": 0, "completion_tokens": 0},
-                created_at=time.time(),
-                completed_at=time.time(),
-            )
-            span.set_status(Status(StatusCode.ERROR, "timeout"))
+        result = await _guarded_execute(task_id, body)
 
         task_store[task_id] = result
 
@@ -182,17 +171,25 @@ async def create_task(body: CreateTaskBody):
             _response_cache[cache_key] = {"result": result.result}
 
         _record_task_outcome(result, started, cache_hit=False)
+
+        if result.error == CAPACITY_ERROR:
+            span.set_status(Status(StatusCode.ERROR, CAPACITY_ERROR))
+            return JSONResponse(
+                status_code=503,
+                content=_to_response(result).model_dump(),
+                headers={"Retry-After": str(int(QUEUE_WAIT_TIMEOUT_SECONDS))},
+            )
+
         return _to_response(result)
 
 
 async def _guarded_execute(task_id: str, body: CreateTaskBody) -> TaskResult:
-    """Acquire tenant lock + concurrency semaphore, then run the pipeline.
+    """Acquire concurrency semaphore, then run the pipeline.
 
     ``queue_wait`` and ``run_task`` are sibling spans under the FastAPI root
     span — wait must end before execution starts for accurate timings.
     """
     metrics = get_metrics()
-    lock = _tenant_locks.setdefault(body.tenant_id, asyncio.Lock())
     queue_labels: dict[str, str] = {
         MetricLabel.TENANT_ID: body.tenant_id,
         MetricLabel.PRIORITY: body.priority.value,
@@ -200,9 +197,8 @@ async def _guarded_execute(task_id: str, body: CreateTaskBody) -> TaskResult:
 
     wait_started = time.perf_counter()
     depth_held = True
-    metrics.tenant_lock_queue_depth.add(1, queue_labels)
+    metrics.queue_wait_in_flight.add(1, queue_labels)
 
-    lock_acquired = False
     sem_acquired = False
     try:
         with tracer.start_as_current_span("queue_wait") as wait_span:
@@ -215,16 +211,31 @@ async def _guarded_execute(task_id: str, body: CreateTaskBody) -> TaskResult:
                 }
             )
             with RequestContext.stage(PipelineStage.QUEUE_WAIT):
-                await lock.acquire()
-                lock_acquired = True
-                await _task_semaphore.acquire()
+                try:
+                    await asyncio.wait_for(
+                        _task_semaphore.acquire(),
+                        timeout=QUEUE_WAIT_TIMEOUT_SECONDS,
+                    )
+                except asyncio.TimeoutError:
+                    metrics.queue_wait_rejected.add(1, queue_labels)
+                    wait_span.set_status(Status(StatusCode.ERROR, CAPACITY_ERROR))
+                    return TaskResult(
+                        task_id=task_id,
+                        status=TaskStatus.FAILED,
+                        tenant_id=body.tenant_id,
+                        priority=body.priority,
+                        error=CAPACITY_ERROR,
+                        token_usage={"prompt_tokens": 0, "completion_tokens": 0},
+                        created_at=time.time(),
+                        completed_at=time.time(),
+                    )
                 sem_acquired = True
 
                 wait_seconds = time.perf_counter() - wait_started
                 metrics.task_queue_wait.record(wait_seconds, queue_labels)
                 wait_span.set_attribute("queue.wait_seconds", wait_seconds)
 
-        metrics.tenant_lock_queue_depth.add(-1, queue_labels)
+        metrics.queue_wait_in_flight.add(-1, queue_labels)
         depth_held = False
 
         metrics.active_tasks.add(1, queue_labels)
@@ -237,21 +248,37 @@ async def _guarded_execute(task_id: str, body: CreateTaskBody) -> TaskResult:
                         SpanAttr.PRIORITY: body.priority.value,
                     }
                 )
-                return await run_task(
-                    task_id=task_id,
-                    description=body.task_description,
-                    tenant_id=body.tenant_id,
-                    priority=body.priority,
-                )
+                try:
+                    return await asyncio.wait_for(
+                        run_task(
+                            task_id=task_id,
+                            description=body.task_description,
+                            tenant_id=body.tenant_id,
+                            priority=body.priority,
+                        ),
+                        timeout=TASK_TIMEOUT_SECONDS,
+                    )
+                except asyncio.TimeoutError:
+                    run_span.set_status(
+                        Status(StatusCode.ERROR, "Task execution exceeded time limit"),
+                    )
+                    return TaskResult(
+                        task_id=task_id,
+                        status=TaskStatus.FAILED,
+                        tenant_id=body.tenant_id,
+                        priority=body.priority,
+                        error="Task execution exceeded time limit",
+                        token_usage={"prompt_tokens": 0, "completion_tokens": 0},
+                        created_at=time.time(),
+                        completed_at=time.time(),
+                    )
         finally:
             metrics.active_tasks.add(-1, queue_labels)
     finally:
         if depth_held:
-            metrics.tenant_lock_queue_depth.add(-1, queue_labels)
+            metrics.queue_wait_in_flight.add(-1, queue_labels)
         if sem_acquired:
             _task_semaphore.release()
-        if lock_acquired:
-            lock.release()
 
 
 def _record_task_outcome(

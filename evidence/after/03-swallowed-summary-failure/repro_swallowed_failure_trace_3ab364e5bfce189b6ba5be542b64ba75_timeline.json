@@ -1,0 +1,128 @@
+[
+  {
+    "operation": "POST /tasks",
+    "start_ms": 0.0,
+    "dur_ms": 2103.98,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /tasks http receive",
+    "start_ms": 0.25,
+    "dur_ms": 0.02,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "queue_wait",
+    "start_ms": 1.74,
+    "dur_ms": 0.29,
+    "status": "OK",
+    "stage": "queue_wait"
+  },
+  {
+    "operation": "run_task",
+    "start_ms": 2.08,
+    "dur_ms": 2101.33,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "stage.plan",
+    "start_ms": 2.21,
+    "dur_ms": 37.56,
+    "status": "OK",
+    "stage": "plan"
+  },
+  {
+    "operation": "llm_call",
+    "start_ms": 19.49,
+    "dur_ms": 20.05,
+    "status": "OK",
+    "stage": "plan"
+  },
+  {
+    "operation": "POST",
+    "start_ms": 19.96,
+    "dur_ms": 18.85,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "stage.tool_execution",
+    "start_ms": 39.82,
+    "dur_ms": 358.95,
+    "status": "OK",
+    "stage": "tool_execution"
+  },
+  {
+    "operation": "tool.search",
+    "start_ms": 40.0,
+    "dur_ms": 206.54,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "tool.database_lookup",
+    "start_ms": 246.72,
+    "dur_ms": 110.29,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "tool.calculator",
+    "start_ms": 357.08,
+    "dur_ms": 41.57,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "stage.summarize",
+    "start_ms": 398.86,
+    "dur_ms": 1704.52,
+    "status": "ERROR",
+    "stage": "summarize"
+  },
+  {
+    "operation": "llm_call",
+    "start_ms": 399.01,
+    "dur_ms": 1704.24,
+    "status": "ERROR",
+    "stage": "summarize"
+  },
+  {
+    "operation": "POST",
+    "start_ms": 399.35,
+    "dur_ms": 3.7,
+    "status": "ERROR",
+    "stage": null
+  },
+  {
+    "operation": "POST",
+    "start_ms": 934.65,
+    "dur_ms": 3.51,
+    "status": "ERROR",
+    "stage": null
+  },
+  {
+    "operation": "POST",
+    "start_ms": 2099.61,
+    "dur_ms": 3.02,
+    "status": "ERROR",
+    "stage": null
+  },
+  {
+    "operation": "POST /tasks http send",
+    "start_ms": 2103.77,
+    "dur_ms": 0.16,
+    "status": "OK",
+    "stage": null
+  },
+  {
+    "operation": "POST /tasks http send",
+    "start_ms": 2103.96,
+    "dur_ms": 0.02,
+    "status": "OK",
+    "stage": null
+  }
+]

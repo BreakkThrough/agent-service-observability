@@ -17,6 +17,11 @@ def _env_bool(name: str, default: bool = False) -> bool:
 LLM_SERVER_URL = os.getenv("LLM_SERVER_URL", "http://mock-llm:8081")
 TASK_TIMEOUT_SECONDS = int(os.getenv("TASK_TIMEOUT_SECONDS", "30"))
 MAX_CONCURRENT_TASKS = int(os.getenv("MAX_CONCURRENT_TASKS", "5"))
+QUEUE_WAIT_TIMEOUT_SECONDS = float(os.getenv("QUEUE_WAIT_TIMEOUT_SECONDS", "5"))
+VALIDATION_MAX_CONCURRENCY = int(os.getenv("VALIDATION_MAX_CONCURRENCY", "3"))
+VALIDATION_SHUTDOWN_GRACE_SECONDS = float(
+    os.getenv("VALIDATION_SHUTDOWN_GRACE_SECONDS", "10"),
+)
 
 # LLM rate limiting
 LLM_RATE_LIMIT_RPS = float(os.getenv("LLM_RATE_LIMIT_RPS", "10"))

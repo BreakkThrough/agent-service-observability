@@ -1,0 +1,24 @@
+{
+  "request": {
+    "task_description": "ENGINEERED_REPRO swallowed-failure unique-1784980104",
+    "tenant_id": "tenant-repro-swallowed",
+    "priority": "urgent"
+  },
+  "response": {
+    "task_id": "075ca449-9517-499f-bc00-6b4af05d4da9",
+    "status": "failed",
+    "tenant_id": "tenant-repro-swallowed",
+    "priority": "urgent",
+    "result": null,
+    "error": "LLM returned 500",
+    "token_usage": {
+      "prompt_tokens": 113,
+      "completion_tokens": 50
+    },
+    "created_at": 1784980104.3805175,
+    "completed_at": 1784980106.4818041
+  },
+  "http_status": 200,
+  "elapsed_s": 2.187,
+  "label": "ENGINEERED_REPRODUCTION_POST_FIX"
+}

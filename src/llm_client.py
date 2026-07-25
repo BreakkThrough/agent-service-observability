@@ -101,6 +101,20 @@ class _TokenBucket:
 _rate_limiter = _TokenBucket(rate=LLM_RATE_LIMIT_RPS, capacity=LLM_RATE_LIMIT_BURST)
 
 
+def success_token_accounting(
+    data: dict,
+    accumulated_tokens: int,
+) -> tuple[int, int]:
+    """Return provider prompt tokens and separate retry estimate.
+
+    Failed retry attempts are tracked as an estimate only — never folded
+    into the billed prompt token count from the successful response.
+    """
+    prompt_tokens = int(data.get("prompt_tokens", 0) or 0)
+    retry_estimate = accumulated_tokens if accumulated_tokens > 0 else 0
+    return prompt_tokens, retry_estimate
+
+
 async def call_llm(
     prompt: str,
     max_tokens: int = 512,
@@ -145,13 +159,22 @@ async def call_llm(
 
                 if response.status_code == 200:
                     data = response.json()
-                    data["prompt_tokens"] = (
-                        data.get("prompt_tokens", 0) + accumulated_tokens
+                    in_tok, retry_estimate = success_token_accounting(
+                        data, accumulated_tokens,
                     )
-                    in_tok = int(data.get("prompt_tokens", 0) or 0)
                     out_tok = int(data.get("completion_tokens", 0) or 0)
                     span.set_attribute(SpanAttr.GEN_AI_USAGE_INPUT_TOKENS, in_tok)
                     span.set_attribute(SpanAttr.GEN_AI_USAGE_OUTPUT_TOKENS, out_tok)
+                    if retry_estimate > 0:
+                        span.set_attribute(
+                            SpanAttr.LLM_RETRY_PROMPT_TOKENS_ESTIMATE,
+                            retry_estimate,
+                        )
+                        metrics.llm_retry_token_estimate.add(
+                            retry_estimate,
+                            {MetricLabel.STAGE: stage},
+                        )
+                    data["prompt_tokens"] = in_tok
                     _record_llm_success(metrics, stage, started, last_status=200)
                     return data
 

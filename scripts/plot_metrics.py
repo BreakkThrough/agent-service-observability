@@ -99,10 +99,10 @@ QUERIES: list[tuple[str, str, str, str]] = [
         "p95_task_duration.png",
     ),
     (
-        "tenant_lock_queue_depth",
-        "tenant_lock_queue_depth",
-        "Queue depth",
-        "tenant_lock_queue_depth.png",
+        "queue_wait_in_flight",
+        "queue_wait_in_flight",
+        "Queue wait in flight",
+        "queue_wait_in_flight.png",
     ),
     (
         "active_tasks_in_flight",
