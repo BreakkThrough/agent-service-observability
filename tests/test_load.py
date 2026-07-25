@@ -10,7 +10,10 @@ For sustained load testing, increase TOTAL_REQUESTS to 200+ and
 run multiple rounds.
 """
 
-import asyncio, httpx, random, time, sys
+import asyncio
+import httpx
+import random
+import time
 
 BASE_URL = "http://localhost:8080"
 TENANTS = ["tenant-alpha", "tenant-beta", "tenant-gamma"]

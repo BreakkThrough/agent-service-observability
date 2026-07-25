@@ -1,0 +1,37 @@
+---
+description: Optimize project work and evidence for the evaluation scorecard
+alwaysApply: true
+---
+
+# Evaluation scorecard
+
+Use these weights to prioritize work:
+
+1. Diagnosis quality - 30%
+2. Observability implementation - 25%
+3. Fix and verification - 20%
+4. AI utilization and productivity - 15%
+5. Documentation - 10%
+
+## Required working style
+
+- Diagnose before fixing. Trace the real request flow and identify root causes, not symptoms.
+- Support claims with authentic evidence: source locations, logs, traces, metrics, profiles, load-test output, or reproducible commands.
+- Instrument only signals that help answer a concrete diagnostic question. Prefer useful logs, metrics, and traces over instrumentation volume.
+- For every fix, capture comparable before/after measurements using the same workload and configuration.
+- Record baseline, hypothesis, change, result, and remaining limits. Do not claim improvement without data.
+- Use AI deliberately: split independent investigation where useful, verify generated conclusions, and document important AI-assisted decisions and checks.
+- Keep `README.md` and diagnosis/observability documentation current with setup, reproduction, findings, verification, and production-readiness gaps.
+
+## Definition of done
+
+A substantial change is complete only when it includes:
+
+- reproducible evidence of the problem;
+- root-cause explanation;
+- diagnostic telemetry where relevant;
+- minimal corrective change;
+- before/after verification;
+- documentation of trade-offs, limitations, and next production step.
+
+Do not inflate scope merely to satisfy the rubric. Follow Ponytail: prefer the smallest measurable change that produces strong evidence.
