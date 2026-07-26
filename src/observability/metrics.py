@@ -11,9 +11,11 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
+from collections.abc import Callable
 from typing import Any, Protocol, cast
 
 from opentelemetry import metrics
+from opentelemetry.metrics import Observation
 from opentelemetry.exporter.otlp.proto.grpc.metric_exporter import OTLPMetricExporter
 from opentelemetry.exporter.prometheus import PrometheusMetricReader
 from opentelemetry.metrics import Counter, Histogram, Meter, UpDownCounter
@@ -26,6 +28,31 @@ from src.observability.attributes import MetricName
 logger = logging.getLogger(__name__)
 
 _METER_NAME = "agent-platform"
+
+# ponytail: module-level readers avoid circular imports; bounded to 3 collections.
+_collection_size_readers: dict[str, Callable[[], int]] = {}
+
+
+def register_collection_size_reader(collection: str, reader: Callable[[], int]) -> None:
+    """Register a callback that returns len() for an in-memory collection."""
+    _collection_size_readers[collection] = reader
+
+
+def _observe_collection_sizes(_options: metrics.CallbackOptions) -> list[Observation]:
+    from src.observability.attributes import MetricLabel
+
+    observations: list[Observation] = []
+    for name, reader in _collection_size_readers.items():
+        try:
+            observations.append(
+                Observation(
+                    reader(),
+                    {MetricLabel.COLLECTION: name},
+                )
+            )
+        except Exception:
+            logger.debug("collection_size reader failed for %s", name, exc_info=True)
+    return observations
 
 
 class _Addable(Protocol):
@@ -67,6 +94,7 @@ class MetricsRegistry:
     llm_tokens: Counter | _Addable
     tool_duration: Histogram | _Recordable
     task_result_empty: Counter | _Addable
+    collection_size: Any
 
     @classmethod
     def from_meter(cls, meter: Meter) -> MetricsRegistry:
@@ -146,6 +174,12 @@ class MetricsRegistry:
                 description="Completed tasks that returned an empty result",
                 unit="1",
             ),
+            collection_size=meter.create_observable_gauge(
+                MetricName.COLLECTION_SIZE,
+                callbacks=[_observe_collection_sizes],
+                description="In-memory collection entry counts",
+                unit="1",
+            ),
         )
 
     @classmethod
@@ -169,6 +203,7 @@ class MetricsRegistry:
             llm_tokens=add,
             tool_duration=record,
             task_result_empty=add,
+            collection_size=None,
         )
 
 

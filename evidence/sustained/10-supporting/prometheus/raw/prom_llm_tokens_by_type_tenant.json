@@ -1,0 +1,68 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "tenant_id": "tenant-alpha",
+          "token_type": "input"
+        },
+        "value": [
+          1785051008.874,
+          "29490"
+        ]
+      },
+      {
+        "metric": {
+          "tenant_id": "tenant-alpha",
+          "token_type": "output"
+        },
+        "value": [
+          1785051008.874,
+          "99492"
+        ]
+      },
+      {
+        "metric": {
+          "tenant_id": "tenant-beta",
+          "token_type": "input"
+        },
+        "value": [
+          1785051008.874,
+          "29310"
+        ]
+      },
+      {
+        "metric": {
+          "tenant_id": "tenant-beta",
+          "token_type": "output"
+        },
+        "value": [
+          1785051008.874,
+          "94756"
+        ]
+      },
+      {
+        "metric": {
+          "tenant_id": "tenant-noisy",
+          "token_type": "input"
+        },
+        "value": [
+          1785051008.874,
+          "136340"
+        ]
+      },
+      {
+        "metric": {
+          "tenant_id": "tenant-noisy",
+          "token_type": "output"
+        },
+        "value": [
+          1785051008.874,
+          "450561"
+        ]
+      }
+    ]
+  }
+}

@@ -25,6 +25,7 @@ from src.config import (
     RETRY_BACKOFF_FACTOR,
     RETRY_BASE_DELAY,
     RETRY_MAX_ATTEMPTS,
+    RETRY_MAX_WALL_SECONDS,
     TASK_TIMEOUT_SECONDS,
 )
 from src.observability import (
@@ -149,7 +150,12 @@ async def call_llm(
         if ctx.tenant_id:
             span.set_attribute(SpanAttr.TENANT_ID, ctx.tenant_id)
 
+        retry_deadline = time.perf_counter() + RETRY_MAX_WALL_SECONDS
+
         for attempt in range(RETRY_MAX_ATTEMPTS):
+            if time.perf_counter() >= retry_deadline:
+                last_error = last_error or "LLM retry wall-clock budget exceeded"
+                break
             try:
                 await _rate_limiter.acquire()
                 response = await client.post(
@@ -240,7 +246,12 @@ async def call_llm(
             if attempt < RETRY_MAX_ATTEMPTS - 1:
                 delay = RETRY_BASE_DELAY * (RETRY_BACKOFF_FACTOR ** attempt)
                 jitter = random.uniform(0, delay * 0.3)
-                await asyncio.sleep(delay + jitter)
+                sleep_for = delay + jitter
+                remaining = retry_deadline - time.perf_counter()
+                if remaining <= 0:
+                    last_error = last_error or "LLM retry wall-clock budget exceeded"
+                    break
+                await asyncio.sleep(min(sleep_for, remaining))
 
         # Final failure only — do not mark ERROR on intermediate retries
         span.set_status(Status(StatusCode.ERROR, last_error or "llm_failed"))

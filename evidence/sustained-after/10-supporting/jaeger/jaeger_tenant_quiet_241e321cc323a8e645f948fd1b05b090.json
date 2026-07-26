@@ -1,0 +1,2471 @@
+{
+  "traceID": "241e321cc323a8e645f948fd1b05b090",
+  "spans": [
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "4440abcdf6e31811",
+      "operationName": "POST /v1/inference http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "4dfe0f901194ab89"
+        }
+      ],
+      "startTime": 1785051349102199,
+      "duration": 56,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.request"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "0950c6ec81deaaa5",
+      "operationName": "POST /v1/inference http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "4dfe0f901194ab89"
+        }
+      ],
+      "startTime": 1785051349374766,
+      "duration": 188,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.start"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "85563f3c3938bb00",
+      "operationName": "POST /v1/inference http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "4dfe0f901194ab89"
+        }
+      ],
+      "startTime": 1785051349374981,
+      "duration": 25,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "4dfe0f901194ab89",
+      "operationName": "POST /v1/inference",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "6503a3f41b248bbd"
+        }
+      ],
+      "startTime": 1785051349101987,
+      "duration": 273023,
+      "tags": [
+        {
+          "key": "http.scheme",
+          "type": "string",
+          "value": "http"
+        },
+        {
+          "key": "http.host",
+          "type": "string",
+          "value": "172.18.0.4:8081"
+        },
+        {
+          "key": "net.host.port",
+          "type": "int64",
+          "value": 8081
+        },
+        {
+          "key": "http.flavor",
+          "type": "string",
+          "value": "1.1"
+        },
+        {
+          "key": "http.target",
+          "type": "string",
+          "value": "/v1/inference"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://172.18.0.4:8081/v1/inference"
+        },
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.server_name",
+          "type": "string",
+          "value": "mock-llm:8081"
+        },
+        {
+          "key": "http.user_agent",
+          "type": "string",
+          "value": "python-httpx/0.27.0"
+        },
+        {
+          "key": "net.peer.ip",
+          "type": "string",
+          "value": "172.18.0.8"
+        },
+        {
+          "key": "net.peer.port",
+          "type": "int64",
+          "value": 60286
+        },
+        {
+          "key": "http.route",
+          "type": "string",
+          "value": "/v1/inference"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "server"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "d5899a2f537d883c",
+      "operationName": "POST /v1/inference http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "a9ebb2678596d356"
+        }
+      ],
+      "startTime": 1785051349598139,
+      "duration": 24,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "dfb660c11bb5ae8c",
+      "operationName": "POST /v1/inference http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "a9ebb2678596d356"
+        }
+      ],
+      "startTime": 1785051349597232,
+      "duration": 40,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.request"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "c2b27924931d26ad",
+      "operationName": "POST /v1/inference http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "a9ebb2678596d356"
+        }
+      ],
+      "startTime": 1785051349597961,
+      "duration": 148,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.start"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 500
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "otel.status_code",
+          "type": "string",
+          "value": "ERROR"
+        },
+        {
+          "key": "error",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "a9ebb2678596d356",
+      "operationName": "POST /v1/inference",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "a69d2362a1ba58b2"
+        }
+      ],
+      "startTime": 1785051349597116,
+      "duration": 1049,
+      "tags": [
+        {
+          "key": "http.scheme",
+          "type": "string",
+          "value": "http"
+        },
+        {
+          "key": "http.host",
+          "type": "string",
+          "value": "172.18.0.4:8081"
+        },
+        {
+          "key": "net.host.port",
+          "type": "int64",
+          "value": 8081
+        },
+        {
+          "key": "http.flavor",
+          "type": "string",
+          "value": "1.1"
+        },
+        {
+          "key": "http.target",
+          "type": "string",
+          "value": "/v1/inference"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://172.18.0.4:8081/v1/inference"
+        },
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.server_name",
+          "type": "string",
+          "value": "mock-llm:8081"
+        },
+        {
+          "key": "http.user_agent",
+          "type": "string",
+          "value": "python-httpx/0.27.0"
+        },
+        {
+          "key": "net.peer.ip",
+          "type": "string",
+          "value": "172.18.0.8"
+        },
+        {
+          "key": "net.peer.port",
+          "type": "int64",
+          "value": 44444
+        },
+        {
+          "key": "http.route",
+          "type": "string",
+          "value": "/v1/inference"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 500
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "server"
+        },
+        {
+          "key": "otel.status_code",
+          "type": "string",
+          "value": "ERROR"
+        },
+        {
+          "key": "error",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "fec20a5a3d08d9d9",
+      "operationName": "POST /v1/inference http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "12ab6cb5a371dd1f"
+        }
+      ],
+      "startTime": 1785051350156195,
+      "duration": 64,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.request"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "7ca972f97c86e45f",
+      "operationName": "POST /v1/inference http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "12ab6cb5a371dd1f"
+        }
+      ],
+      "startTime": 1785051350801479,
+      "duration": 199,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.start"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "9991dd14799a05b2",
+      "operationName": "POST /v1/inference http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "fecff8b7a37e1b3d"
+        }
+      ],
+      "startTime": 1785051350908292,
+      "duration": 31,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "9baa45dd792fb060",
+      "operationName": "POST /v1/inference http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "12ab6cb5a371dd1f"
+        }
+      ],
+      "startTime": 1785051350801713,
+      "duration": 29,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "12ab6cb5a371dd1f",
+      "operationName": "POST /v1/inference",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "a6664e6bf0830543"
+        }
+      ],
+      "startTime": 1785051350156077,
+      "duration": 645671,
+      "tags": [
+        {
+          "key": "http.scheme",
+          "type": "string",
+          "value": "http"
+        },
+        {
+          "key": "http.host",
+          "type": "string",
+          "value": "172.18.0.4:8081"
+        },
+        {
+          "key": "net.host.port",
+          "type": "int64",
+          "value": 8081
+        },
+        {
+          "key": "http.flavor",
+          "type": "string",
+          "value": "1.1"
+        },
+        {
+          "key": "http.target",
+          "type": "string",
+          "value": "/v1/inference"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://172.18.0.4:8081/v1/inference"
+        },
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.server_name",
+          "type": "string",
+          "value": "mock-llm:8081"
+        },
+        {
+          "key": "http.user_agent",
+          "type": "string",
+          "value": "python-httpx/0.27.0"
+        },
+        {
+          "key": "net.peer.ip",
+          "type": "string",
+          "value": "172.18.0.8"
+        },
+        {
+          "key": "net.peer.port",
+          "type": "int64",
+          "value": 35274
+        },
+        {
+          "key": "http.route",
+          "type": "string",
+          "value": "/v1/inference"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "server"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "6c09dd5fe9e218ac",
+      "operationName": "POST /v1/inference http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "fecff8b7a37e1b3d"
+        }
+      ],
+      "startTime": 1785051350804893,
+      "duration": 61,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.request"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "019c614fff726371",
+      "operationName": "POST /v1/inference http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "fecff8b7a37e1b3d"
+        }
+      ],
+      "startTime": 1785051350908037,
+      "duration": 209,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.start"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "fecff8b7a37e1b3d",
+      "operationName": "POST /v1/inference",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "46bffa41895e12a6"
+        }
+      ],
+      "startTime": 1785051350804782,
+      "duration": 103546,
+      "tags": [
+        {
+          "key": "http.scheme",
+          "type": "string",
+          "value": "http"
+        },
+        {
+          "key": "http.host",
+          "type": "string",
+          "value": "172.18.0.4:8081"
+        },
+        {
+          "key": "net.host.port",
+          "type": "int64",
+          "value": 8081
+        },
+        {
+          "key": "http.flavor",
+          "type": "string",
+          "value": "1.1"
+        },
+        {
+          "key": "http.target",
+          "type": "string",
+          "value": "/v1/inference"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://172.18.0.4:8081/v1/inference"
+        },
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.server_name",
+          "type": "string",
+          "value": "mock-llm:8081"
+        },
+        {
+          "key": "http.user_agent",
+          "type": "string",
+          "value": "python-httpx/0.27.0"
+        },
+        {
+          "key": "net.peer.ip",
+          "type": "string",
+          "value": "172.18.0.8"
+        },
+        {
+          "key": "net.peer.port",
+          "type": "int64",
+          "value": 35274
+        },
+        {
+          "key": "http.route",
+          "type": "string",
+          "value": "/v1/inference"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "server"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "36b3a6cce7f988b6",
+      "operationName": "POST /tasks http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "d17d90c0fbdc35f8"
+        }
+      ],
+      "startTime": 1785051350803457,
+      "duration": 22,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p2",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "d17d90c0fbdc35f8",
+      "operationName": "POST /tasks",
+      "references": [],
+      "startTime": 1785051349098449,
+      "duration": 1705035,
+      "tags": [
+        {
+          "key": "http.scheme",
+          "type": "string",
+          "value": "http"
+        },
+        {
+          "key": "http.host",
+          "type": "string",
+          "value": "172.18.0.8:8080"
+        },
+        {
+          "key": "net.host.port",
+          "type": "int64",
+          "value": 8080
+        },
+        {
+          "key": "http.flavor",
+          "type": "string",
+          "value": "1.1"
+        },
+        {
+          "key": "http.target",
+          "type": "string",
+          "value": "/tasks"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://172.18.0.8:8080/tasks"
+        },
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.server_name",
+          "type": "string",
+          "value": "localhost:8080"
+        },
+        {
+          "key": "http.user_agent",
+          "type": "string",
+          "value": "python-httpx/0.27.0"
+        },
+        {
+          "key": "net.peer.ip",
+          "type": "string",
+          "value": "172.18.0.1"
+        },
+        {
+          "key": "net.peer.port",
+          "type": "int64",
+          "value": 60912
+        },
+        {
+          "key": "http.route",
+          "type": "string",
+          "value": "/tasks"
+        },
+        {
+          "key": "task.id",
+          "type": "string",
+          "value": "ba79c198-5fd3-49ad-9fca-19028ee5d009"
+        },
+        {
+          "key": "tenant.id",
+          "type": "string",
+          "value": "tenant-alpha"
+        },
+        {
+          "key": "task.priority",
+          "type": "string",
+          "value": "urgent"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "server"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p2",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "6b80512c3776312c",
+      "operationName": "POST /tasks http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "d17d90c0fbdc35f8"
+        }
+      ],
+      "startTime": 1785051350803299,
+      "duration": 130,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.start"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p2",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "09b22f666c19abc9",
+      "operationName": "mock_llm.inference",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "a9ebb2678596d356"
+        }
+      ],
+      "startTime": 1785051349597429,
+      "duration": 446,
+      "tags": [
+        {
+          "key": "gen_ai.prompt.length",
+          "type": "int64",
+          "value": 355
+        },
+        {
+          "key": "llm.fault_branch",
+          "type": "string",
+          "value": "500"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "otel.status_code",
+          "type": "string",
+          "value": "ERROR"
+        },
+        {
+          "key": "error",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "key": "otel.status_description",
+          "type": "string",
+          "value": "HTTPException: 500: Internal LLM error"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [
+        {
+          "timestamp": 1785051349597863,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "exception"
+            },
+            {
+              "key": "exception.escaped",
+              "type": "string",
+              "value": "False"
+            },
+            {
+              "key": "exception.message",
+              "type": "string",
+              "value": "500: Internal LLM error"
+            },
+            {
+              "key": "exception.stacktrace",
+              "type": "string",
+              "value": "Traceback (most recent call last):\n  File \"/usr/local/lib/python3.12/site-packages/opentelemetry/trace/__init__.py\", line 590, in use_span\n    yield span\n  File \"/usr/local/lib/python3.12/site-packages/opentelemetry/sdk/trace/__init__.py\", line 1108, in start_as_current_span\n    yield span\n  File \"/usr/local/lib/python3.12/site-packages/opentelemetry/trace/__init__.py\", line 453, in start_as_current_span\n    yield span\n  File \"/app/src/mock_llm_server.py\", line 64, in inference\n    raise HTTPException(status_code=500, detail=\"Internal LLM error\")\nfastapi.exceptions.HTTPException: 500: Internal LLM error\n"
+            },
+            {
+              "key": "exception.type",
+              "type": "string",
+              "value": "fastapi.exceptions.HTTPException"
+            }
+          ]
+        }
+      ],
+      "processID": "p3",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "1af478e1eab973fe",
+      "operationName": "queue_wait",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "d17d90c0fbdc35f8"
+        }
+      ],
+      "startTime": 1785051349099050,
+      "duration": 86,
+      "tags": [
+        {
+          "key": "task.id",
+          "type": "string",
+          "value": "ba79c198-5fd3-49ad-9fca-19028ee5d009"
+        },
+        {
+          "key": "tenant.id",
+          "type": "string",
+          "value": "tenant-alpha"
+        },
+        {
+          "key": "task.priority",
+          "type": "string",
+          "value": "urgent"
+        },
+        {
+          "key": "pipeline.stage",
+          "type": "string",
+          "value": "queue_wait"
+        },
+        {
+          "key": "queue.wait_seconds",
+          "type": "float64",
+          "value": 0.00010450900299474597
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p4",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "7457951b53445c4d",
+      "operationName": "run_task",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "d17d90c0fbdc35f8"
+        }
+      ],
+      "startTime": 1785051349099168,
+      "duration": 1703820,
+      "tags": [
+        {
+          "key": "task.id",
+          "type": "string",
+          "value": "ba79c198-5fd3-49ad-9fca-19028ee5d009"
+        },
+        {
+          "key": "tenant.id",
+          "type": "string",
+          "value": "tenant-alpha"
+        },
+        {
+          "key": "task.priority",
+          "type": "string",
+          "value": "urgent"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p4",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "6503a3f41b248bbd",
+      "operationName": "POST",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "592ddb97525855f5"
+        }
+      ],
+      "startTime": 1785051349099614,
+      "duration": 275994,
+      "tags": [
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://mock-llm:8081/v1/inference"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "client"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p5",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "46bffa41895e12a6",
+      "operationName": "POST",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "337bd0edfb307503"
+        }
+      ],
+      "startTime": 1785051350804094,
+      "duration": 104889,
+      "tags": [
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://mock-llm:8081/v1/inference"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "client"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p5",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "8a6045bed8c742db",
+      "operationName": "mock_llm.inference",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "fecff8b7a37e1b3d"
+        }
+      ],
+      "startTime": 1785051350805119,
+      "duration": 102735,
+      "tags": [
+        {
+          "key": "gen_ai.prompt.length",
+          "type": "int64",
+          "value": 191
+        },
+        {
+          "key": "llm.fault_branch",
+          "type": "string",
+          "value": "ok"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p3",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "592ddb97525855f5",
+      "operationName": "llm_call",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "62fbab646d35d1de"
+        }
+      ],
+      "startTime": 1785051349099336,
+      "duration": 276845,
+      "tags": [
+        {
+          "key": "gen_ai.system",
+          "type": "string",
+          "value": "mock_llm"
+        },
+        {
+          "key": "gen_ai.request.model",
+          "type": "string",
+          "value": "mock-gpt-4"
+        },
+        {
+          "key": "gen_ai.operation.name",
+          "type": "string",
+          "value": "chat"
+        },
+        {
+          "key": "pipeline.stage",
+          "type": "string",
+          "value": "plan"
+        },
+        {
+          "key": "gen_ai.prompt.length",
+          "type": "int64",
+          "value": 92
+        },
+        {
+          "key": "retry.max_attempts",
+          "type": "int64",
+          "value": 5
+        },
+        {
+          "key": "task.id",
+          "type": "string",
+          "value": "ba79c198-5fd3-49ad-9fca-19028ee5d009"
+        },
+        {
+          "key": "tenant.id",
+          "type": "string",
+          "value": "tenant-alpha"
+        },
+        {
+          "key": "gen_ai.usage.input_tokens",
+          "type": "int64",
+          "value": 26
+        },
+        {
+          "key": "gen_ai.usage.output_tokens",
+          "type": "int64",
+          "value": 210
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p6",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "7bc6012842902394",
+      "operationName": "mock_llm.inference",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "4dfe0f901194ab89"
+        }
+      ],
+      "startTime": 1785051349102477,
+      "duration": 272085,
+      "tags": [
+        {
+          "key": "gen_ai.prompt.length",
+          "type": "int64",
+          "value": 92
+        },
+        {
+          "key": "llm.fault_branch",
+          "type": "string",
+          "value": "ok"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p3",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "62fbab646d35d1de",
+      "operationName": "stage.plan",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "7457951b53445c4d"
+        }
+      ],
+      "startTime": 1785051349099200,
+      "duration": 277373,
+      "tags": [
+        {
+          "key": "task.id",
+          "type": "string",
+          "value": "ba79c198-5fd3-49ad-9fca-19028ee5d009"
+        },
+        {
+          "key": "tenant.id",
+          "type": "string",
+          "value": "tenant-alpha"
+        },
+        {
+          "key": "task.priority",
+          "type": "string",
+          "value": "urgent"
+        },
+        {
+          "key": "pipeline.stage",
+          "type": "string",
+          "value": "plan"
+        },
+        {
+          "key": "gen_ai.usage.input_tokens",
+          "type": "int64",
+          "value": 26
+        },
+        {
+          "key": "gen_ai.usage.output_tokens",
+          "type": "int64",
+          "value": 210
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p7",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "321fd3be9d7f102d",
+      "operationName": "stage.summarize",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "7457951b53445c4d"
+        }
+      ],
+      "startTime": 1785051349595853,
+      "duration": 1207079,
+      "tags": [
+        {
+          "key": "task.id",
+          "type": "string",
+          "value": "ba79c198-5fd3-49ad-9fca-19028ee5d009"
+        },
+        {
+          "key": "tenant.id",
+          "type": "string",
+          "value": "tenant-alpha"
+        },
+        {
+          "key": "task.priority",
+          "type": "string",
+          "value": "urgent"
+        },
+        {
+          "key": "pipeline.stage",
+          "type": "string",
+          "value": "summarize"
+        },
+        {
+          "key": "gen_ai.usage.input_tokens",
+          "type": "int64",
+          "value": 78
+        },
+        {
+          "key": "gen_ai.usage.output_tokens",
+          "type": "int64",
+          "value": 282
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p7",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "53380276e558f52f",
+      "operationName": "stage.validation",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "7457951b53445c4d"
+        }
+      ],
+      "startTime": 1785051350803709,
+      "duration": 106248,
+      "tags": [
+        {
+          "key": "task.id",
+          "type": "string",
+          "value": "ba79c198-5fd3-49ad-9fca-19028ee5d009"
+        },
+        {
+          "key": "tenant.id",
+          "type": "string",
+          "value": "tenant-alpha"
+        },
+        {
+          "key": "task.priority",
+          "type": "string",
+          "value": "urgent"
+        },
+        {
+          "key": "pipeline.stage",
+          "type": "string",
+          "value": "validation"
+        },
+        {
+          "key": "gen_ai.usage.input_tokens",
+          "type": "int64",
+          "value": 60
+        },
+        {
+          "key": "gen_ai.usage.output_tokens",
+          "type": "int64",
+          "value": 107
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p7",
+      "warnings": [
+        "clock skew adjustment disabled; not applying calculated delta of -905.754397ms"
+      ]
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "a69d2362a1ba58b2",
+      "operationName": "POST",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "73a8a5d7626edc5d"
+        }
+      ],
+      "startTime": 1785051349596277,
+      "duration": 2387,
+      "tags": [
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://mock-llm:8081/v1/inference"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 500
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "client"
+        },
+        {
+          "key": "otel.status_code",
+          "type": "string",
+          "value": "ERROR"
+        },
+        {
+          "key": "error",
+          "type": "bool",
+          "value": true
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p5",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "6e62c779496ba780",
+      "operationName": "tool.calculator",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "27a0af9c06acc106"
+        }
+      ],
+      "startTime": 1785051349377156,
+      "duration": 28482,
+      "tags": [
+        {
+          "key": "tool.name",
+          "type": "string",
+          "value": "calculator"
+        },
+        {
+          "key": "tool.args_keys",
+          "type": "string",
+          "value": "expression"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p8",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "c3db9eaf1f5302f3",
+      "operationName": "tool.search",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "27a0af9c06acc106"
+        }
+      ],
+      "startTime": 1785051349377079,
+      "duration": 218557,
+      "tags": [
+        {
+          "key": "tool.name",
+          "type": "string",
+          "value": "search"
+        },
+        {
+          "key": "tool.args_keys",
+          "type": "string",
+          "value": "query"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p8",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "8d272242f96f45c4",
+      "operationName": "POST /tasks http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "d17d90c0fbdc35f8"
+        }
+      ],
+      "startTime": 1785051349098586,
+      "duration": 14,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.request"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p2",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "a6664e6bf0830543",
+      "operationName": "POST",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "73a8a5d7626edc5d"
+        }
+      ],
+      "startTime": 1785051350155209,
+      "duration": 647064,
+      "tags": [
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://mock-llm:8081/v1/inference"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "client"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p5",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "1b592ac295166522",
+      "operationName": "tool.database_lookup",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "27a0af9c06acc106"
+        }
+      ],
+      "startTime": 1785051349377129,
+      "duration": 113723,
+      "tags": [
+        {
+          "key": "tool.name",
+          "type": "string",
+          "value": "database_lookup"
+        },
+        {
+          "key": "tool.args_keys",
+          "type": "string",
+          "value": "key"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p8",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "73a8a5d7626edc5d",
+      "operationName": "llm_call",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "321fd3be9d7f102d"
+        }
+      ],
+      "startTime": 1785051349595981,
+      "duration": 1206740,
+      "tags": [
+        {
+          "key": "gen_ai.system",
+          "type": "string",
+          "value": "mock_llm"
+        },
+        {
+          "key": "gen_ai.request.model",
+          "type": "string",
+          "value": "mock-gpt-4"
+        },
+        {
+          "key": "gen_ai.operation.name",
+          "type": "string",
+          "value": "chat"
+        },
+        {
+          "key": "pipeline.stage",
+          "type": "string",
+          "value": "summarize"
+        },
+        {
+          "key": "gen_ai.prompt.length",
+          "type": "int64",
+          "value": 355
+        },
+        {
+          "key": "retry.max_attempts",
+          "type": "int64",
+          "value": 5
+        },
+        {
+          "key": "task.id",
+          "type": "string",
+          "value": "ba79c198-5fd3-49ad-9fca-19028ee5d009"
+        },
+        {
+          "key": "tenant.id",
+          "type": "string",
+          "value": "tenant-alpha"
+        },
+        {
+          "key": "gen_ai.usage.input_tokens",
+          "type": "int64",
+          "value": 78
+        },
+        {
+          "key": "gen_ai.usage.output_tokens",
+          "type": "int64",
+          "value": 282
+        },
+        {
+          "key": "llm.retry_prompt_tokens_estimate",
+          "type": "int64",
+          "value": 39
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [
+        {
+          "timestamp": 1785051349599137,
+          "fields": [
+            {
+              "key": "event",
+              "type": "string",
+              "value": "retry_attempt"
+            },
+            {
+              "key": "error.type",
+              "type": "string",
+              "value": "LLM returned 500"
+            },
+            {
+              "key": "http.status_code",
+              "type": "int64",
+              "value": 500
+            },
+            {
+              "key": "retry.attempt",
+              "type": "int64",
+              "value": 1
+            }
+          ]
+        }
+      ],
+      "processID": "p6",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "68806af832b0e4c2",
+      "operationName": "mock_llm.inference",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "12ab6cb5a371dd1f"
+        }
+      ],
+      "startTime": 1785051350156502,
+      "duration": 644757,
+      "tags": [
+        {
+          "key": "gen_ai.prompt.length",
+          "type": "int64",
+          "value": 355
+        },
+        {
+          "key": "llm.fault_branch",
+          "type": "string",
+          "value": "ok"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p3",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "337bd0edfb307503",
+      "operationName": "llm_call",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "53380276e558f52f"
+        }
+      ],
+      "startTime": 1785051350803859,
+      "duration": 105743,
+      "tags": [
+        {
+          "key": "gen_ai.system",
+          "type": "string",
+          "value": "mock_llm"
+        },
+        {
+          "key": "gen_ai.request.model",
+          "type": "string",
+          "value": "mock-gpt-4"
+        },
+        {
+          "key": "gen_ai.operation.name",
+          "type": "string",
+          "value": "chat"
+        },
+        {
+          "key": "pipeline.stage",
+          "type": "string",
+          "value": "validation"
+        },
+        {
+          "key": "gen_ai.prompt.length",
+          "type": "int64",
+          "value": 191
+        },
+        {
+          "key": "retry.max_attempts",
+          "type": "int64",
+          "value": 5
+        },
+        {
+          "key": "task.id",
+          "type": "string",
+          "value": "ba79c198-5fd3-49ad-9fca-19028ee5d009"
+        },
+        {
+          "key": "tenant.id",
+          "type": "string",
+          "value": "tenant-alpha"
+        },
+        {
+          "key": "gen_ai.usage.input_tokens",
+          "type": "int64",
+          "value": 60
+        },
+        {
+          "key": "gen_ai.usage.output_tokens",
+          "type": "int64",
+          "value": 107
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p6",
+      "warnings": null
+    },
+    {
+      "traceID": "241e321cc323a8e645f948fd1b05b090",
+      "spanID": "27a0af9c06acc106",
+      "operationName": "stage.tool_execution",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "241e321cc323a8e645f948fd1b05b090",
+          "spanID": "7457951b53445c4d"
+        }
+      ],
+      "startTime": 1785051349376655,
+      "duration": 219136,
+      "tags": [
+        {
+          "key": "task.id",
+          "type": "string",
+          "value": "ba79c198-5fd3-49ad-9fca-19028ee5d009"
+        },
+        {
+          "key": "tenant.id",
+          "type": "string",
+          "value": "tenant-alpha"
+        },
+        {
+          "key": "pipeline.stage",
+          "type": "string",
+          "value": "tool_execution"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p7",
+      "warnings": null
+    }
+  ],
+  "processes": {
+    "p1": {
+      "serviceName": "mock-llm",
+      "tags": [
+        {
+          "key": "deployment.environment",
+          "type": "string",
+          "value": "local"
+        },
+        {
+          "key": "otel.library.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.library.version",
+          "type": "string",
+          "value": "0.48b0"
+        },
+        {
+          "key": "service.instance.id",
+          "type": "string",
+          "value": "9fe3f3c9ad9f-3af7575c"
+        },
+        {
+          "key": "service.version",
+          "type": "string",
+          "value": "0.1.0"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "python"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "1.27.0"
+        }
+      ]
+    },
+    "p2": {
+      "serviceName": "agent-service",
+      "tags": [
+        {
+          "key": "deployment.environment",
+          "type": "string",
+          "value": "local"
+        },
+        {
+          "key": "otel.library.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.library.version",
+          "type": "string",
+          "value": "0.48b0"
+        },
+        {
+          "key": "service.instance.id",
+          "type": "string",
+          "value": "9d6830dc8ac1-19abb276"
+        },
+        {
+          "key": "service.version",
+          "type": "string",
+          "value": "0.1.0"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "python"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "1.27.0"
+        }
+      ]
+    },
+    "p3": {
+      "serviceName": "mock-llm",
+      "tags": [
+        {
+          "key": "deployment.environment",
+          "type": "string",
+          "value": "local"
+        },
+        {
+          "key": "otel.library.name",
+          "type": "string",
+          "value": "src.mock_llm_server"
+        },
+        {
+          "key": "service.instance.id",
+          "type": "string",
+          "value": "9fe3f3c9ad9f-3af7575c"
+        },
+        {
+          "key": "service.version",
+          "type": "string",
+          "value": "0.1.0"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "python"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "1.27.0"
+        }
+      ]
+    },
+    "p4": {
+      "serviceName": "agent-service",
+      "tags": [
+        {
+          "key": "deployment.environment",
+          "type": "string",
+          "value": "local"
+        },
+        {
+          "key": "otel.library.name",
+          "type": "string",
+          "value": "src.main"
+        },
+        {
+          "key": "service.instance.id",
+          "type": "string",
+          "value": "9d6830dc8ac1-19abb276"
+        },
+        {
+          "key": "service.version",
+          "type": "string",
+          "value": "0.1.0"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "python"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "1.27.0"
+        }
+      ]
+    },
+    "p5": {
+      "serviceName": "agent-service",
+      "tags": [
+        {
+          "key": "deployment.environment",
+          "type": "string",
+          "value": "local"
+        },
+        {
+          "key": "otel.library.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.httpx"
+        },
+        {
+          "key": "otel.library.version",
+          "type": "string",
+          "value": "0.48b0"
+        },
+        {
+          "key": "service.instance.id",
+          "type": "string",
+          "value": "9d6830dc8ac1-19abb276"
+        },
+        {
+          "key": "service.version",
+          "type": "string",
+          "value": "0.1.0"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "python"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "1.27.0"
+        }
+      ]
+    },
+    "p6": {
+      "serviceName": "agent-service",
+      "tags": [
+        {
+          "key": "deployment.environment",
+          "type": "string",
+          "value": "local"
+        },
+        {
+          "key": "otel.library.name",
+          "type": "string",
+          "value": "src.llm_client"
+        },
+        {
+          "key": "service.instance.id",
+          "type": "string",
+          "value": "9d6830dc8ac1-19abb276"
+        },
+        {
+          "key": "service.version",
+          "type": "string",
+          "value": "0.1.0"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "python"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "1.27.0"
+        }
+      ]
+    },
+    "p7": {
+      "serviceName": "agent-service",
+      "tags": [
+        {
+          "key": "deployment.environment",
+          "type": "string",
+          "value": "local"
+        },
+        {
+          "key": "otel.library.name",
+          "type": "string",
+          "value": "src.orchestrator"
+        },
+        {
+          "key": "service.instance.id",
+          "type": "string",
+          "value": "9d6830dc8ac1-19abb276"
+        },
+        {
+          "key": "service.version",
+          "type": "string",
+          "value": "0.1.0"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "python"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "1.27.0"
+        }
+      ]
+    },
+    "p8": {
+      "serviceName": "agent-service",
+      "tags": [
+        {
+          "key": "deployment.environment",
+          "type": "string",
+          "value": "local"
+        },
+        {
+          "key": "otel.library.name",
+          "type": "string",
+          "value": "src.tool_executor"
+        },
+        {
+          "key": "service.instance.id",
+          "type": "string",
+          "value": "9d6830dc8ac1-19abb276"
+        },
+        {
+          "key": "service.version",
+          "type": "string",
+          "value": "0.1.0"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "python"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "1.27.0"
+        }
+      ]
+    }
+  },
+  "warnings": null
+}

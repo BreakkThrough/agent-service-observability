@@ -1,0 +1,35 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "tenant_id": "tenant-alpha"
+        },
+        "value": [
+          1785051008.968,
+          "4.75"
+        ]
+      },
+      {
+        "metric": {
+          "tenant_id": "tenant-beta"
+        },
+        "value": [
+          1785051008.968,
+          "4.749999999999999"
+        ]
+      },
+      {
+        "metric": {
+          "tenant_id": "tenant-noisy"
+        },
+        "value": [
+          1785051008.968,
+          "4.75"
+        ]
+      }
+    ]
+  }
+}

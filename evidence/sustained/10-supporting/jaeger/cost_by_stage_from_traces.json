@@ -1,0 +1,25 @@
+{
+  "per_1k_input": 0.003,
+  "per_1k_output": 0.015,
+  "by_stage": {
+    "plan": {
+      "input": 3234.0,
+      "output": 19670.0,
+      "spans": 135,
+      "usd": 0.304752
+    },
+    "summarize": {
+      "input": 10254.0,
+      "output": 40142.0,
+      "spans": 135,
+      "usd": 0.632892
+    },
+    "validation": {
+      "input": 7826.0,
+      "output": 12113.0,
+      "spans": 135,
+      "usd": 0.205173
+    }
+  },
+  "note": "Estimated from gen_ai.usage.* on stage.* spans in Jaeger search window"
+}

@@ -164,11 +164,60 @@ def dump_trace(out: Path, name: str, trace: dict) -> dict:
     }
 
 
+
+def find_tool_execution_trace(traces: list[dict]) -> dict | None:
+    """Find a trace where stage.tool_execution has 3 child tool.* spans."""
+    for tr in traces:
+        tool_spans = []
+        parent = None
+        for s in tr.get("spans", []):
+            op = s.get("operationName", "")
+            if op == "stage.tool_execution":
+                parent = s
+            elif op.startswith("tool."):
+                tool_spans.append(s)
+        if parent and len(tool_spans) >= 3:
+            return tr
+    return None
+
+
+def find_tenant_trace(traces: list[dict], tenant_id: str) -> dict | None:
+    for tr in traces:
+        for s in tr.get("spans", []):
+            tags = {t["key"]: t.get("value") for t in s.get("tags", [])}
+            if tags.get("tenant.id") == tenant_id:
+                return tr
+    return None
+
+
+def tool_duration_proof(trace: dict) -> dict | None:
+    """Return parent vs sum-of-children duration math for tool execution."""
+    parent_ms = None
+    child_ms: list[tuple[str, float]] = []
+    for s in trace.get("spans", []):
+        op = s.get("operationName", "")
+        dur = int(s["duration"]) / 1000.0
+        if op == "stage.tool_execution":
+            parent_ms = dur
+        elif op.startswith("tool."):
+            child_ms.append((op, dur))
+    if parent_ms is None or len(child_ms) < 2:
+        return None
+    child_sum = sum(d for _, d in child_ms)
+    return {
+        "parent_duration_ms": round(parent_ms, 2),
+        "child_sum_ms": round(child_sum, 2),
+        "max_child_ms": round(max(d for _, d in child_ms), 2),
+        "children": [{"operation": n, "duration_ms": round(d, 2)} for n, d in child_ms],
+        "sequential_ratio": round(parent_ms / max(child_sum, 0.01), 3),
+    }
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--out-dir", default="evidence")
     parser.add_argument("--lookback", default="2h")
     parser.add_argument("--limit", type=int, default=100)
+    parser.add_argument("--sustained", action="store_true", help="Phase 4 exemplars")
     args = parser.parse_args()
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
@@ -224,6 +273,29 @@ def main() -> None:
     if validation:
         selected["validation"] = dump_trace(out, "validation", validation)
         print(f"validation exemplar: {validation.get('traceID')}")
+
+    if args.sustained:
+        tools = find_tool_execution_trace(traces)
+        if tools:
+            selected["tool_execution"] = dump_trace(out, "tool_execution", tools)
+            proof = tool_duration_proof(tools)
+            if proof:
+                (out / "tool_duration_proof.json").write_text(
+                    json.dumps(proof, indent=2), encoding="utf-8"
+                )
+            print(f"tool_execution exemplar: {tools.get('traceID')}")
+
+        noisy = find_tenant_trace(traces, "tenant-noisy")
+        if noisy:
+            selected["tenant_noisy"] = dump_trace(out, "tenant_noisy", noisy)
+            print(f"tenant_noisy exemplar: {noisy.get('traceID')}")
+
+        quiet = find_tenant_trace(traces, "tenant-alpha") or find_tenant_trace(
+            traces, "tenant-beta"
+        )
+        if quiet:
+            selected["tenant_quiet"] = dump_trace(out, "tenant_quiet", quiet)
+            print(f"tenant_quiet exemplar: {quiet.get('traceID')}")
 
     stage_tokens: dict[str, dict[str, float]] = {}
     for tr in traces:

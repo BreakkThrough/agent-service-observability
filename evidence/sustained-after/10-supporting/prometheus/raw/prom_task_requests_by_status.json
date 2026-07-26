@@ -1,0 +1,26 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "status": "completed"
+        },
+        "value": [
+          1785051410.407,
+          "586"
+        ]
+      },
+      {
+        "metric": {
+          "status": "failed"
+        },
+        "value": [
+          1785051410.407,
+          "1"
+        ]
+      }
+    ]
+  }
+}

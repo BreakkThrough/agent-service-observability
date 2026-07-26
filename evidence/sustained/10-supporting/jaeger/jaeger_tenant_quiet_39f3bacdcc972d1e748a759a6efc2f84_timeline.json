@@ -1,0 +1,54 @@
+[
+  {
+    "operation": "POST /tasks",
+    "start_offset_ms": 0.0,
+    "duration_ms": 1.2,
+    "status": "OK",
+    "task.id": "2a75fe09-b455-4ca5-8cf6-911895b3d5d2",
+    "tenant.id": "tenant-alpha",
+    "pipeline.stage": null,
+    "http.status_code": 200,
+    "gen_ai.usage.input_tokens": null,
+    "gen_ai.usage.output_tokens": null,
+    "events": []
+  },
+  {
+    "operation": "POST /tasks http receive",
+    "start_offset_ms": 0.16,
+    "duration_ms": 0.08,
+    "status": "OK",
+    "task.id": null,
+    "tenant.id": null,
+    "pipeline.stage": null,
+    "http.status_code": null,
+    "gen_ai.usage.input_tokens": null,
+    "gen_ai.usage.output_tokens": null,
+    "events": []
+  },
+  {
+    "operation": "POST /tasks http send",
+    "start_offset_ms": 0.99,
+    "duration_ms": 0.14,
+    "status": "OK",
+    "task.id": null,
+    "tenant.id": null,
+    "pipeline.stage": null,
+    "http.status_code": 200,
+    "gen_ai.usage.input_tokens": null,
+    "gen_ai.usage.output_tokens": null,
+    "events": []
+  },
+  {
+    "operation": "POST /tasks http send",
+    "start_offset_ms": 1.17,
+    "duration_ms": 0.03,
+    "status": "OK",
+    "task.id": null,
+    "tenant.id": null,
+    "pipeline.stage": null,
+    "http.status_code": null,
+    "gen_ai.usage.input_tokens": null,
+    "gen_ai.usage.output_tokens": null,
+    "events": []
+  }
+]

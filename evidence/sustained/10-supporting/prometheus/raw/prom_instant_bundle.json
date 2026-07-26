@@ -1,0 +1,462 @@
+{
+  "task_requests_by_status": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "status": "completed"
+          },
+          "value": [
+            1785051008.836,
+            "1754"
+          ]
+        },
+        {
+          "metric": {
+            "status": "failed"
+          },
+          "value": [
+            1785051008.836,
+            "5"
+          ]
+        }
+      ]
+    }
+  },
+  "task_result_empty_by_tenant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": []
+    }
+  },
+  "llm_calls_by_stage_status": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "stage": "plan",
+            "status_code": "200"
+          },
+          "value": [
+            1785051008.851,
+            "1239"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "summarize",
+            "status_code": "200"
+          },
+          "value": [
+            1785051008.851,
+            "1238"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "validation",
+            "status_code": "200"
+          },
+          "value": [
+            1785051008.851,
+            "1238"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "summarize",
+            "status_code": "500"
+          },
+          "value": [
+            1785051008.851,
+            "1"
+          ]
+        }
+      ]
+    }
+  },
+  "llm_retries_by_stage_status": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "stage": "summarize",
+            "status_code": "500"
+          },
+          "value": [
+            1785051008.868,
+            "143"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "plan",
+            "status_code": "429"
+          },
+          "value": [
+            1785051008.868,
+            "74"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "plan",
+            "status_code": "500"
+          },
+          "value": [
+            1785051008.868,
+            "160"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "validation",
+            "status_code": "500"
+          },
+          "value": [
+            1785051008.868,
+            "158"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "validation",
+            "status_code": "429"
+          },
+          "value": [
+            1785051008.868,
+            "74"
+          ]
+        },
+        {
+          "metric": {
+            "stage": "summarize",
+            "status_code": "429"
+          },
+          "value": [
+            1785051008.868,
+            "63"
+          ]
+        }
+      ]
+    }
+  },
+  "llm_tokens_by_type_tenant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "tenant_id": "tenant-alpha",
+            "token_type": "input"
+          },
+          "value": [
+            1785051008.874,
+            "29490"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-alpha",
+            "token_type": "output"
+          },
+          "value": [
+            1785051008.874,
+            "99492"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-beta",
+            "token_type": "input"
+          },
+          "value": [
+            1785051008.874,
+            "29310"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-beta",
+            "token_type": "output"
+          },
+          "value": [
+            1785051008.874,
+            "94756"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-noisy",
+            "token_type": "input"
+          },
+          "value": [
+            1785051008.874,
+            "136340"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-noisy",
+            "token_type": "output"
+          },
+          "value": [
+            1785051008.874,
+            "450561"
+          ]
+        }
+      ]
+    }
+  },
+  "cache_hit_ratio_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1785051008.881,
+            "0.29334849346219444"
+          ]
+        }
+      ]
+    }
+  },
+  "p95_queue_wait_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1785051008.887,
+            "4.75"
+          ]
+        }
+      ]
+    }
+  },
+  "p95_duration_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1785051008.893,
+            "8.640625000000002"
+          ]
+        }
+      ]
+    }
+  },
+  "p50_queue_wait_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1785051008.901,
+            "2.5"
+          ]
+        }
+      ]
+    }
+  },
+  "p50_duration_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1785051008.907,
+            "2.8235908141962422"
+          ]
+        }
+      ]
+    }
+  },
+  "avg_queue_wait": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1785051008.915,
+            "0.31015405179821026"
+          ]
+        }
+      ]
+    }
+  },
+  "avg_duration": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {},
+          "value": [
+            1785051008.921,
+            "2.0136203782236413"
+          ]
+        }
+      ]
+    }
+  },
+  "collection_sizes_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "collection_size",
+            "collection": "execution_log",
+            "instance": "agent-service:8080",
+            "job": "agent-service",
+            "service": "agent-service"
+          },
+          "value": [
+            1785051008.928,
+            "1238"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "collection_size",
+            "collection": "task_store",
+            "instance": "agent-service:8080",
+            "job": "agent-service",
+            "service": "agent-service"
+          },
+          "value": [
+            1785051008.928,
+            "1759"
+          ]
+        },
+        {
+          "metric": {
+            "__name__": "collection_size",
+            "collection": "response_cache",
+            "instance": "agent-service:8080",
+            "job": "agent-service",
+            "service": "agent-service"
+          },
+          "value": [
+            1785051008.928,
+            "1237"
+          ]
+        }
+      ]
+    }
+  },
+  "process_rss_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "__name__": "process_runtime_cpython_memory_bytes",
+            "instance": "agent-service:8080",
+            "job": "agent-service",
+            "service": "agent-service",
+            "type": "rss"
+          },
+          "value": [
+            1785051008.934,
+            "99033088"
+          ]
+        }
+      ]
+    }
+  },
+  "p99_duration_by_tenant_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "tenant_id": "tenant-alpha"
+          },
+          "value": [
+            1785051008.962,
+            "21.100000000000005"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-beta"
+          },
+          "value": [
+            1785051008.962,
+            "19.524999999999984"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-noisy"
+          },
+          "value": [
+            1785051008.962,
+            "18.500000000000043"
+          ]
+        }
+      ]
+    }
+  },
+  "p95_queue_wait_by_tenant_instant": {
+    "status": "success",
+    "data": {
+      "resultType": "vector",
+      "result": [
+        {
+          "metric": {
+            "tenant_id": "tenant-alpha"
+          },
+          "value": [
+            1785051008.968,
+            "4.75"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-beta"
+          },
+          "value": [
+            1785051008.968,
+            "4.749999999999999"
+          ]
+        },
+        {
+          "metric": {
+            "tenant_id": "tenant-noisy"
+          },
+          "value": [
+            1785051008.968,
+            "4.75"
+          ]
+        }
+      ]
+    }
+  }
+}

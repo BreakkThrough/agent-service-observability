@@ -14,7 +14,7 @@ from src.observability.attributes import (
 )
 from src.observability.context import RequestContext, RequestContextSnapshot
 from src.observability.init import init_observability, shutdown_observability
-from src.observability.metrics import MetricsRegistry, get_metrics
+from src.observability.metrics import MetricsRegistry, get_metrics, register_collection_size_reader
 from src.observability.tracing import get_tracer
 
 __all__ = [
@@ -29,5 +29,6 @@ __all__ = [
     "get_metrics",
     "get_tracer",
     "init_observability",
+    "register_collection_size_reader",
     "shutdown_observability",
 ]

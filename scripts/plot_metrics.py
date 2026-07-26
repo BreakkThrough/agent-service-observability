@@ -139,6 +139,54 @@ QUERIES: list[tuple[str, str, str, str]] = [
     ),
 ]
 
+SUSTAINED_QUERIES: list[tuple[str, str, str, str]] = [
+    *QUERIES,
+    (
+        "p99_task_duration",
+        (
+            "histogram_quantile(0.99, sum(rate(task_duration_seconds_bucket[1m])) by (le))"
+        ),
+        "P99 task duration (s)",
+        "p99_task_duration.png",
+    ),
+    (
+        "retry_rate_vs_p99",
+        "sum(rate(llm_retries_total[1m]))",
+        "Total retries / s",
+        "retry_rate_total.png",
+    ),
+    (
+        "p95_queue_wait_by_tenant",
+        (
+            "histogram_quantile(0.95, "
+            "sum(rate(task_queue_wait_seconds_bucket[2m])) by (le, tenant_id))"
+        ),
+        "P95 queue wait by tenant (s)",
+        "p95_queue_wait_by_tenant.png",
+    ),
+    (
+        "p99_duration_by_tenant",
+        (
+            "histogram_quantile(0.99, "
+            "sum(rate(task_duration_seconds_bucket[2m])) by (le, tenant_id))"
+        ),
+        "P99 duration by tenant (s)",
+        "p99_duration_by_tenant.png",
+    ),
+    (
+        "collection_sizes",
+        "collection_size",
+        "Collection entries",
+        "collection_sizes.png",
+    ),
+    (
+        "process_rss",
+        'process_runtime_cpython_memory_bytes{type="rss"}',
+        "RSS (bytes)",
+        "process_rss.png",
+    ),
+]
+
 INSTANT_QUERIES: list[tuple[str, str]] = [
     ("task_requests_by_status", "sum(task_requests_total) by (status)"),
     ("task_result_empty_by_tenant", "sum(task_result_empty_total) by (tenant_id)"),
@@ -173,6 +221,22 @@ INSTANT_QUERIES: list[tuple[str, str]] = [
         "avg_duration",
         "sum(rate(task_duration_seconds_sum[5m])) / sum(rate(task_duration_seconds_count[5m]))",
     ),
+    ("collection_sizes_instant", "collection_size"),
+    ("process_rss_instant", 'process_runtime_cpython_memory_bytes{type="rss"}'),
+    (
+        "p99_duration_by_tenant_instant",
+        (
+            "histogram_quantile(0.99, "
+            "sum(rate(task_duration_seconds_bucket[5m])) by (le, tenant_id))"
+        ),
+    ),
+    (
+        "p95_queue_wait_by_tenant_instant",
+        (
+            "histogram_quantile(0.95, "
+            "sum(rate(task_queue_wait_seconds_bucket[5m])) by (le, tenant_id))"
+        ),
+    ),
 ]
 
 
@@ -184,6 +248,13 @@ def main() -> None:
         help="Base directory containing raw/ and charts/ subfolders",
     )
     parser.add_argument("--window-minutes", type=int, default=45)
+    parser.add_argument(
+        "--profile",
+        choices=("default", "sustained"),
+        default="default",
+        help="Query set: default (Phase 2/3) or sustained (Phase 4 soak)",
+    )
+    parser.add_argument("--step", default="15s", help="Prometheus range query step")
     args = parser.parse_args()
 
     out = Path(args.out_dir)
@@ -193,6 +264,7 @@ def main() -> None:
     chart_out.mkdir(parents=True, exist_ok=True)
     end = time.time()
     start = end - args.window_minutes * 60
+    range_queries = SUSTAINED_QUERIES if args.profile == "sustained" else QUERIES
 
     # Combined P95 chart
     import matplotlib.pyplot as plt
@@ -223,8 +295,8 @@ def main() -> None:
     fig.savefig(chart_out / "p95_queue_vs_duration.png", dpi=120)
     plt.close(fig)
 
-    for key, expr, ylabel, png_name in QUERIES:
-        result = prom_query_range(expr, start, end)
+    for key, expr, ylabel, png_name in range_queries:
+        result = prom_query_range(expr, start, end, step=args.step)
         save_json(raw_out / f"prom_{key}_range.json", result)
         pts = series_points(result)
         if pts:

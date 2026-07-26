@@ -1,0 +1,48 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "stage": "plan",
+          "status_code": "200"
+        },
+        "value": [
+          1785051008.851,
+          "1239"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "summarize",
+          "status_code": "200"
+        },
+        "value": [
+          1785051008.851,
+          "1238"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "validation",
+          "status_code": "200"
+        },
+        "value": [
+          1785051008.851,
+          "1238"
+        ]
+      },
+      {
+        "metric": {
+          "stage": "summarize",
+          "status_code": "500"
+        },
+        "value": [
+          1785051008.851,
+          "1"
+        ]
+      }
+    ]
+  }
+}
