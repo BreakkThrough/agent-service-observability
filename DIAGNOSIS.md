@@ -1,16 +1,19 @@
 # Diagnosis Report — Agent Platform Issues
 
-**Scope:** Phase 2 diagnosis + Phase 3 fixes verified against the live Compose stack.
+**Scope:** Phases 2–4 — burst diagnosis, fixes, sustained soak verification (live Compose stack).
 
 **Evidence root:** [`evidence/`](evidence/)
-**Load generator:** `python -m tests.test_load` (3 rounds × 100 requests, concurrency 15)
-**Captured at:** 2026-07-25 (UTC logs ~10:35–10:42)
+**Burst load:** `python -m tests.test_load` (3 rounds × 100 requests, concurrency 15)
+**Sustained soak:** `python -m tests.test_soak` (900s @ 2.0 req/s, 70% `tenant-noisy`)
+**Captured at:** 2026-07-25 (burst) · 2026-07-26 (sustained soak, UTC ~07:14–07:30)
 
 Evidence is phase-separated:
 
 - `evidence/before/00-high-priority/` — curated evidence for the four confirmed issues.
 - `evidence/before/10-supporting/` — complete load, Prometheus, Jaeger, and log exports.
-- `evidence/after/` — Phase 3 post-fix measurements (2026-07-25).
+- `evidence/after/` — Phase 3 post-fix burst measurements (2026-07-25).
+- `evidence/sustained/` — Phase 4 pre-fix 15 min soak (2026-07-26).
+- `evidence/sustained-after/` — Phase 4 post-fix 5 min verification soak.
 
 ---
 
@@ -65,7 +68,11 @@ xychart-beta
 
 ![P95 queue wait vs duration (before)](evidence/before/00-high-priority/01-tenant-queue-timeout/p95_queue_vs_duration.png)
 
-**After** — queue wait decoupled from pipeline time; failures are 503 fail-fast at ~5s instead of 30s timeouts. Regenerate post-fix range charts from live Prom if needed: `python scripts/plot_metrics.py --out-dir evidence/after/10-supporting/prometheus`.
+**After** — queue wait decoupled from pipeline time; failures are 503 fail-fast at ~5s instead of 30s timeouts:
+
+![P95 queue wait vs duration (after)](evidence/after/10-supporting/prometheus/charts/p95_queue_vs_duration.png)
+
+Metrics: `evidence/after/10-supporting/prometheus/post_fix_instant.json` (P95 queue 4.75s, P95 duration 15.0s). Jaeger exemplar: `evidence/after/01-tenant-queue-timeout/` (trace `502da224…`).
 
 Supporting before charts: `evidence/before/10-supporting/prometheus/charts/p95_queue_wait.png`, `p95_task_duration.png`, `tenant_lock_queue_depth.png`, `evidence/before/00-high-priority/04-retry-token-accounting/llm_retries_by_status.png`. Regenerable via `python scripts/plot_metrics.py`.
 
@@ -689,6 +696,11 @@ flowchart LR
 | tenant-alpha | **21.1s** | **13.98s** (client) / 20.5s (Prom) |
 | tenant-beta | 19.5s | **10.85s** (client) / 22.8s (Prom) |
 
+> **Metric source note:** Client P99 comes from `tests.test_soak` wall-clock
+> latencies in `soak_console.txt`. Prom P99 uses server-side
+> `task_duration_seconds` histogram over the soak window — different
+> aggregation windows explain the gap (e.g. alpha client 13.98s vs Prom 20.5s).
+
 **Fix.** Per-tenant `Semaphore(TENANT_MAX_CONCURRENT=3)` before global acquire.
 
 ### Issue D — Unbounded in-memory collections
@@ -771,6 +783,8 @@ Regenerate charts: `python scripts/plot_metrics.py --profile sustained --out-dir
 | `evidence/sustained-after/`                               | Phase 4 post-fix verification soak |
 | `tests/test_soak.py`                                      | Duration-based skewed load generator |
 | `PRODUCTION_READINESS.md`                                 | SLIs/SLOs, alerts, GCP/K8s recommendations |
+| `docs/visualization.md`                                   | Prometheus/Jaeger configs and chart generation |
+| `README.md` § AI Tool Usage                               | AI orchestration and verification approach |
 | `scripts/plot_metrics.py`                                 | Re-render Prom charts                          |
 | `scripts/collect_jaeger_evidence.py`                      | Re-pull Jaeger exemplars                       |
 | `scripts/repro_swallowed_failure_*.py`                    | Engineered empty-result repro                  |

@@ -1,19 +1,55 @@
 # Evidence index
 
 Evidence is separated first by measurement phase, then by review priority.
+Every number cited in [`DIAGNOSIS.md`](../DIAGNOSIS.md) maps to a file here.
 
 ## Review order
 
 1. [`before/00-high-priority/`](before/00-high-priority/) — curated evidence for each confirmed issue.
 2. [`before/10-supporting/`](before/10-supporting/) — complete raw exports and supporting charts.
-3. [`after/`](after/) — post-fix Phase 3 measurements (same workload and configuration).
+3. [`after/`](after/) — Phase 3 post-fix burst measurements (same workload as before).
+4. [`sustained/`](sustained/) — Phase 4 pre-fix 15 min soak.
+5. [`sustained-after/`](sustained-after/) — Phase 4 post-fix 5 min verification soak.
 
 ## Phase labels
 
-- **Before:** captured from the live pre-fix stack on 2026-07-25.
-- **After:** captured from the live post-fix stack on 2026-07-25 (3 rounds × 100 requests, concurrency 15).
-- **Sustained:** Phase 4 soak test (`python -m tests.test_soak`, 15 min steady rate, skewed `tenant-noisy`).
-- **Engineered reproduction:** Issue 3 uses a selective summarize-failure stub and is explicitly separated from organic load evidence.
+| Label | When | Workload |
+| ----- | ---- | -------- |
+| **Before** | 2026-07-25 | 3 × 100 requests, concurrency 15 |
+| **After** | 2026-07-25 | Same burst load, all Phase 3 fixes applied |
+| **Sustained** | 2026-07-26 | `python -m tests.test_soak` — 900s @ 2.0 req/s, 70% `tenant-noisy` |
+| **Sustained-after** | 2026-07-26 | 300s @ 2.0 req/s, Phase 4 fixes applied |
+| **Engineered reproduction** | 2026-07-25 | Issue 3 only — selective summarize-failure stub |
+
+> **Note:** `sustained/10-supporting/load-tests/soak_console.txt` may contain a
+> mid-file traceback from a failed earlier run attempt; the successful summary
+> (n=1759) appears at the end of the file.
+
+## Regenerate evidence
+
+Requires a running stack (`docker compose up -d`):
+
+```bash
+# Burst load
+python -m tests.test_load
+
+# Sustained soak
+SOAK_RESULTS_JSON=evidence/sustained/10-supporting/load-tests/soak_results.json \
+  python -m tests.test_soak
+
+# Prometheus charts
+pip install -r requirements-report.txt
+python scripts/plot_metrics.py --out-dir evidence/before/10-supporting/prometheus
+python scripts/plot_metrics.py --profile sustained \
+  --out-dir evidence/sustained/10-supporting/prometheus --window-minutes 18
+
+# Jaeger exemplars
+python scripts/collect_jaeger_evidence.py --out-dir evidence/before/10-supporting/jaeger
+python scripts/collect_jaeger_evidence.py --sustained \
+  --out-dir evidence/sustained/10-supporting/jaeger
+```
+
+See [`docs/visualization.md`](../docs/visualization.md) for full query reference.
 
 ## Sustained tree (`evidence/sustained/`)
 
@@ -44,6 +80,6 @@ Evidence is separated first by measurement phase, then by review priority.
 | `03-swallowed-summary-failure/` | Repro response (`status=failed`), trace, pytest regression output |
 | `04-retry-token-accounting/` | Retry estimate separated from billed tokens (`8c476e06…`) |
 | `10-supporting/load-tests/` | `load_round{1,2,3}.txt` console summaries |
-| `10-supporting/prometheus/` | `post_fix_instant.json` PromQL snapshot |
+| `10-supporting/prometheus/` | `post_fix_instant.json` PromQL snapshot + `charts/*.png` |
 
 See [`DIAGNOSIS.md`](../DIAGNOSIS.md) for findings, trace IDs, measurements, and fix details.
