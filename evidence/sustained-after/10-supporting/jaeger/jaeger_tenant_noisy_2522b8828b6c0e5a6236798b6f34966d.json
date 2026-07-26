@@ -1,0 +1,263 @@
+{
+  "traceID": "2522b8828b6c0e5a6236798b6f34966d",
+  "spans": [
+    {
+      "traceID": "2522b8828b6c0e5a6236798b6f34966d",
+      "spanID": "e58db210d59d8251",
+      "operationName": "POST /tasks http receive",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "2522b8828b6c0e5a6236798b6f34966d",
+          "spanID": "fc4e96026a05e40c"
+        }
+      ],
+      "startTime": 1785051340920623,
+      "duration": 73,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.request"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "2522b8828b6c0e5a6236798b6f34966d",
+      "spanID": "7c066edddbfb6a1a",
+      "operationName": "POST /tasks http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "2522b8828b6c0e5a6236798b6f34966d",
+          "spanID": "fc4e96026a05e40c"
+        }
+      ],
+      "startTime": 1785051340921406,
+      "duration": 145,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.start"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "2522b8828b6c0e5a6236798b6f34966d",
+      "spanID": "f187e9c06388d049",
+      "operationName": "POST /tasks http send",
+      "references": [
+        {
+          "refType": "CHILD_OF",
+          "traceID": "2522b8828b6c0e5a6236798b6f34966d",
+          "spanID": "fc4e96026a05e40c"
+        }
+      ],
+      "startTime": 1785051340921585,
+      "duration": 21,
+      "tags": [
+        {
+          "key": "asgi.event.type",
+          "type": "string",
+          "value": "http.response.body"
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "internal"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    },
+    {
+      "traceID": "2522b8828b6c0e5a6236798b6f34966d",
+      "spanID": "fc4e96026a05e40c",
+      "operationName": "POST /tasks",
+      "references": [],
+      "startTime": 1785051340920476,
+      "duration": 1135,
+      "tags": [
+        {
+          "key": "http.scheme",
+          "type": "string",
+          "value": "http"
+        },
+        {
+          "key": "http.host",
+          "type": "string",
+          "value": "172.18.0.8:8080"
+        },
+        {
+          "key": "net.host.port",
+          "type": "int64",
+          "value": 8080
+        },
+        {
+          "key": "http.flavor",
+          "type": "string",
+          "value": "1.1"
+        },
+        {
+          "key": "http.target",
+          "type": "string",
+          "value": "/tasks"
+        },
+        {
+          "key": "http.url",
+          "type": "string",
+          "value": "http://172.18.0.8:8080/tasks"
+        },
+        {
+          "key": "http.method",
+          "type": "string",
+          "value": "POST"
+        },
+        {
+          "key": "http.server_name",
+          "type": "string",
+          "value": "localhost:8080"
+        },
+        {
+          "key": "http.user_agent",
+          "type": "string",
+          "value": "python-httpx/0.27.0"
+        },
+        {
+          "key": "net.peer.ip",
+          "type": "string",
+          "value": "172.18.0.1"
+        },
+        {
+          "key": "net.peer.port",
+          "type": "int64",
+          "value": 60912
+        },
+        {
+          "key": "http.route",
+          "type": "string",
+          "value": "/tasks"
+        },
+        {
+          "key": "task.id",
+          "type": "string",
+          "value": "3a43930b-0f3b-4a5e-ab24-15d601848201"
+        },
+        {
+          "key": "tenant.id",
+          "type": "string",
+          "value": "tenant-noisy"
+        },
+        {
+          "key": "task.priority",
+          "type": "string",
+          "value": "normal"
+        },
+        {
+          "key": "http.status_code",
+          "type": "int64",
+          "value": 200
+        },
+        {
+          "key": "span.kind",
+          "type": "string",
+          "value": "server"
+        },
+        {
+          "key": "internal.span.format",
+          "type": "string",
+          "value": "otlp"
+        }
+      ],
+      "logs": [],
+      "processID": "p1",
+      "warnings": null
+    }
+  ],
+  "processes": {
+    "p1": {
+      "serviceName": "agent-service",
+      "tags": [
+        {
+          "key": "deployment.environment",
+          "type": "string",
+          "value": "local"
+        },
+        {
+          "key": "otel.library.name",
+          "type": "string",
+          "value": "opentelemetry.instrumentation.fastapi"
+        },
+        {
+          "key": "otel.library.version",
+          "type": "string",
+          "value": "0.48b0"
+        },
+        {
+          "key": "service.instance.id",
+          "type": "string",
+          "value": "9d6830dc8ac1-19abb276"
+        },
+        {
+          "key": "service.version",
+          "type": "string",
+          "value": "0.1.0"
+        },
+        {
+          "key": "telemetry.sdk.language",
+          "type": "string",
+          "value": "python"
+        },
+        {
+          "key": "telemetry.sdk.name",
+          "type": "string",
+          "value": "opentelemetry"
+        },
+        {
+          "key": "telemetry.sdk.version",
+          "type": "string",
+          "value": "1.27.0"
+        }
+      ]
+    }
+  },
+  "warnings": null
+}

@@ -12,7 +12,28 @@ Evidence is separated first by measurement phase, then by review priority.
 
 - **Before:** captured from the live pre-fix stack on 2026-07-25.
 - **After:** captured from the live post-fix stack on 2026-07-25 (3 rounds × 100 requests, concurrency 15).
+- **Sustained:** Phase 4 soak test (`python -m tests.test_soak`, 15 min steady rate, skewed `tenant-noisy`).
 - **Engineered reproduction:** Issue 3 uses a selective summarize-failure stub and is explicitly separated from organic load evidence.
+
+## Sustained tree (`evidence/sustained/`)
+
+| Path | Contents |
+| ---- | -------- |
+| `10-supporting/load-tests/` | Soak console summary + `soak_results.json` |
+| `10-supporting/prometheus/` | Range queries + charts (`--profile sustained`) |
+| `10-supporting/jaeger/` | Exemplar traces (retry, noisy tenant, quiet tenant, tool sum/max) |
+| `01-retry-amplification/` | Retry rate vs tail latency evidence |
+| `02-sequential-tools/` | Tool span duration arithmetic proof |
+| `03-noisy-neighbor/` | Per-tenant p95/p99 under skewed load |
+| `04-unbounded-memory/` | Collection-size gauges + RSS trend |
+
+## After sustained tree (`evidence/sustained-after/`)
+
+| Path | Contents |
+| ---- | -------- |
+| `10-supporting/load-tests/` | 5 min post-fix soak summary + JSON |
+| `10-supporting/prometheus/` | Post-fix range queries + charts |
+| `10-supporting/jaeger/` | Post-fix exemplars incl. parallel tool proof |
 
 ## After tree (`evidence/after/`)
 

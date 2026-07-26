@@ -18,7 +18,7 @@ from opentelemetry import context as otel_context
 from opentelemetry.trace import Status, StatusCode
 
 from src.background_tasks import run_with_validation_limit, track_background_task
-from src.config import LLM_SERVER_URL
+from src.config import LLM_SERVER_URL, MAX_EXECUTION_LOG_ENTRIES
 from src.llm_client import call_llm
 from src.models import Priority, TaskResult, TaskStatus
 from src.observability import (
@@ -29,6 +29,7 @@ from src.observability import (
     SpanAttr,
     get_metrics,
     get_tracer,
+    register_collection_size_reader,
 )
 from src.tool_executor import execute_tools
 
@@ -37,6 +38,14 @@ tracer = get_tracer(__name__)
 
 # Execution audit trail for debugging and compliance review
 _execution_log: list[dict] = []
+
+register_collection_size_reader("execution_log", lambda: len(_execution_log))
+
+
+def _append_execution_log(entry: dict) -> None:
+    _execution_log.append(entry)
+    while len(_execution_log) > MAX_EXECUTION_LOG_ENTRIES:
+        _execution_log.pop(0)
 
 
 async def run_task(
@@ -281,7 +290,7 @@ async def _deferred_validation(
                 )
             total_prompt = prompt_tokens_so_far + val_in
             total_completion = completion_tokens_so_far + val_out
-            _execution_log.append(
+            _append_execution_log(
                 {
                     "task_id": task_id,
                     "tenant_id": tenant_id,

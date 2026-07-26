@@ -1,0 +1,20 @@
+{
+  "parent_duration_ms": 292.0,
+  "child_sum_ms": 369.3,
+  "max_child_ms": 291.68,
+  "children": [
+    {
+      "operation": "tool.calculator",
+      "duration_ms": 19.49
+    },
+    {
+      "operation": "tool.database_lookup",
+      "duration_ms": 58.13
+    },
+    {
+      "operation": "tool.search",
+      "duration_ms": 291.68
+    }
+  ],
+  "sequential_ratio": 0.791
+}

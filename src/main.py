@@ -22,8 +22,11 @@ from pydantic import BaseModel, Field
 from src.background_tasks import shutdown_background_tasks
 from src.config import (
     MAX_CONCURRENT_TASKS,
+    MAX_RESPONSE_CACHE_ENTRIES,
+    MAX_TASK_STORE_ENTRIES,
     QUEUE_WAIT_TIMEOUT_SECONDS,
     TASK_TIMEOUT_SECONDS,
+    TENANT_MAX_CONCURRENT,
 )
 from src.models import Priority, TaskResult, TaskStatus
 from src.observability import (
@@ -34,6 +37,7 @@ from src.observability import (
     get_metrics,
     get_tracer,
     init_observability,
+    register_collection_size_reader,
     shutdown_observability,
 )
 from src.orchestrator import run_task
@@ -51,6 +55,20 @@ _response_cache: dict[str, dict] = {}
 
 # Limit concurrent task executions to protect downstream LLM service
 _task_semaphore = asyncio.Semaphore(MAX_CONCURRENT_TASKS)
+_tenant_semaphores: dict[str, asyncio.Semaphore] = {}
+
+
+def _tenant_semaphore(tenant_id: str) -> asyncio.Semaphore:
+    sem = _tenant_semaphores.get(tenant_id)
+    if sem is None:
+        sem = asyncio.Semaphore(TENANT_MAX_CONCURRENT)
+        _tenant_semaphores[tenant_id] = sem
+    return sem
+
+
+def _evict_oldest(store: dict, max_entries: int) -> None:
+    while len(store) > max_entries:
+        store.pop(next(iter(store)))
 
 
 @asynccontextmanager
@@ -66,6 +84,9 @@ app = FastAPI(title="Agent Execution Service", lifespan=lifespan)
 
 # Wire OTel before uvicorn freezes the middleware stack
 init_observability(app)
+
+register_collection_size_reader("task_store", lambda: len(task_store))
+register_collection_size_reader("response_cache", lambda: len(_response_cache))
 
 
 class CreateTaskBody(BaseModel):
@@ -138,6 +159,7 @@ async def create_task(body: CreateTaskBody):
                 completed_at=time.time(),
             )
             task_store[task_id] = result
+            _evict_oldest(task_store, MAX_TASK_STORE_ENTRIES)
             metrics.cache_hits.add(
                 1,
                 {
@@ -162,13 +184,16 @@ async def create_task(body: CreateTaskBody):
             tenant_id=body.tenant_id,
             priority=body.priority,
         )
+        _evict_oldest(task_store, MAX_TASK_STORE_ENTRIES)
 
         result = await _guarded_execute(task_id, body)
 
         task_store[task_id] = result
+        _evict_oldest(task_store, MAX_TASK_STORE_ENTRIES)
 
         if result.status == TaskStatus.COMPLETED:
             _response_cache[cache_key] = {"result": result.result}
+            _evict_oldest(_response_cache, MAX_RESPONSE_CACHE_ENTRIES)
 
         _record_task_outcome(result, started, cache_hit=False)
 
@@ -200,6 +225,8 @@ async def _guarded_execute(task_id: str, body: CreateTaskBody) -> TaskResult:
     metrics.queue_wait_in_flight.add(1, queue_labels)
 
     sem_acquired = False
+    tenant_sem = _tenant_semaphore(body.tenant_id)
+    tenant_held = False
     try:
         with tracer.start_as_current_span("queue_wait") as wait_span:
             wait_span.set_attributes(
@@ -212,6 +239,11 @@ async def _guarded_execute(task_id: str, body: CreateTaskBody) -> TaskResult:
             )
             with RequestContext.stage(PipelineStage.QUEUE_WAIT):
                 try:
+                    await asyncio.wait_for(
+                        tenant_sem.acquire(),
+                        timeout=QUEUE_WAIT_TIMEOUT_SECONDS,
+                    )
+                    tenant_held = True
                     await asyncio.wait_for(
                         _task_semaphore.acquire(),
                         timeout=QUEUE_WAIT_TIMEOUT_SECONDS,
@@ -279,6 +311,8 @@ async def _guarded_execute(task_id: str, body: CreateTaskBody) -> TaskResult:
             metrics.queue_wait_in_flight.add(-1, queue_labels)
         if sem_acquired:
             _task_semaphore.release()
+        if tenant_held:
+            tenant_sem.release()
 
 
 def _record_task_outcome(

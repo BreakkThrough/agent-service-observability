@@ -53,6 +53,7 @@ class MetricName(StrEnum):
     LLM_TOKENS = "llm_tokens_total"
     TOOL_DURATION = "tool_duration_seconds"
     TASK_RESULT_EMPTY = "task_result_empty_total"
+    COLLECTION_SIZE = "collection_size"
 
 
 class MetricLabel(StrEnum):
@@ -66,6 +67,7 @@ class MetricLabel(StrEnum):
     STATUS_CODE = "status_code"
     TOKEN_TYPE = "token_type"
     CACHE_RESULT = "cache_result"
+    COLLECTION = "collection"
 
 
 class PipelineStage(StrEnum):

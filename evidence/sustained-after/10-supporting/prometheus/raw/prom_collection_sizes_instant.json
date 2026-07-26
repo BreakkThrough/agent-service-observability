@@ -1,0 +1,47 @@
+{
+  "status": "success",
+  "data": {
+    "resultType": "vector",
+    "result": [
+      {
+        "metric": {
+          "__name__": "collection_size",
+          "collection": "execution_log",
+          "instance": "agent-service:8080",
+          "job": "agent-service",
+          "service": "agent-service"
+        },
+        "value": [
+          1785051410.562,
+          "413"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "collection_size",
+          "collection": "task_store",
+          "instance": "agent-service:8080",
+          "job": "agent-service",
+          "service": "agent-service"
+        },
+        "value": [
+          1785051410.562,
+          "587"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "collection_size",
+          "collection": "response_cache",
+          "instance": "agent-service:8080",
+          "job": "agent-service",
+          "service": "agent-service"
+        },
+        "value": [
+          1785051410.562,
+          "412"
+        ]
+      }
+    ]
+  }
+}
