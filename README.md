@@ -1,5 +1,7 @@
 # Agent Service Observability
 
+**Author:** [Manoj V — Senior Agentic AI Engineer at Trimble](https://mano-jv.github.io/)
+
 An instrumented FastAPI agent-execution service with vendor-neutral traces,
 metrics, and structured logs. Application code emits OpenTelemetry data to a
 Collector; backend selection remains outside the application.
